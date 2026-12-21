@@ -135,6 +135,8 @@ public:
         PseudoDisabled,
         PseudoDefault,
         PseudoReadOnly,
+        PseudoRequired,
+        PseudoOptional,
         PseudoReadWrite,
         PseudoChecked,
         PseudoIndeterminate,
