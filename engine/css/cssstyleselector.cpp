@@ -160,7 +160,8 @@ using namespace DOM;
             else { \
                 /* Walk each value and put it into a layer, creating new layers as needed. */ \
                 CSSValueListImpl* valueList = static_cast<CSSValueListImpl*>(value); \
-                for (unsigned int i = 0; i < valueList->length(); i++) { \
+                const unsigned int valueCount = valueList->length(); \
+                for (unsigned int i = 0; i < valueCount; i++) { \
                     if (!currChild) { \
                         /* Need to make a new layer to hold this value */ \
                         currChild = new BackgroundLayer(); \
@@ -693,7 +694,8 @@ RenderStyle *CSSStyleSelector::styleForElement(ElementImpl *e, RenderStyle *fall
     // check if we got class attribute on element: add selectors with it to the list
     if (e->hasClass()) {
         const ClassNames &classNames = element->classNames();
-        for (unsigned int i = 0; i < classNames.size(); ++i) {
+        const unsigned int classCount = classNames.size();
+        for (unsigned int i = 0; i < classCount; ++i) {
             WTF::HashMap<quintptr, int>::iterator it = classSelector.find((quintptr)classNames[i].impl());
             if (it != classSelector.end())
                 for (unsigned int j = it->second; j < selectors_size; j = nextSimilarSelector[j]) {
@@ -2364,7 +2366,8 @@ void CSSStyleSelectorList::append(CSSStyleSheetImpl *sheet,
                             static_cast<CSSStyleRuleImpl *>(childItem);
 
                         QList<CSSSelector *> *s = styleRule->selector();
-                        for (int j = 0; j < s->count(); j++) {
+                        const int selectorCount = s->count();
+                        for (int j = 0; j < selectorCount; j++) {
                             CSSOrderedRule *orderedRule = new CSSOrderedRule(
                                 styleRule, s->at(j), count());
                             QList<CSSOrderedRule *>::append(orderedRule);
