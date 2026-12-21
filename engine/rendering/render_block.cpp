@@ -253,30 +253,32 @@ void RenderBlock::updateFirstLetter()
         // punctuation and white-space
         if (oldText->l >= 1) {
             oldText->ref();
+            const unsigned int oldTextLength = oldText->l;
+            const QChar *oldTextCharacters = oldText->s;
             // begin: we need skip leading whitespace so that RenderBlock::findNextLineBreak
             // won't think we're continuing from a previous run
             unsigned int begin = 0; // the position that first-letter begins
             unsigned int length = 0; // the position that "the rest" begins
-            while (length < oldText->l && (oldText->s + length)->isSpace()) {
+            while (length < oldTextLength && (oldTextCharacters + length)->isSpace()) {
                 length++;
             }
             begin = length;
-            while (length < oldText->l &&
-                    (isFirstLetterPunct(oldText->s + length) || (oldText->s + length)->isSpace())) {
+            while (length < oldTextLength &&
+                    (isFirstLetterPunct(oldTextCharacters + length) || (oldTextCharacters + length)->isSpace())) {
                 length++;
             }
-            if (length < oldText->l &&
-                    !((oldText->s + length)->isSpace() || isFirstLetterPunct(oldText->s + length))) {
+            if (length < oldTextLength &&
+                    !((oldTextCharacters + length)->isSpace() || isFirstLetterPunct(oldTextCharacters + length))) {
                 length++;
             }
-            while (length < oldText->l && isFirstLetterPunct(oldText->s + length)) {
+            while (length < oldTextLength && isFirstLetterPunct(oldTextCharacters + length)) {
                 length++;
             }
 
             // we need to generated a remainingText object even if no text is left
             // because it holds the place and style for the old textObj
             RenderTextFragment *remainingText =
-                new(renderArena()) RenderTextFragment(textObj->node(), oldText, length, oldText->l - length);
+                new(renderArena()) RenderTextFragment(textObj->node(), oldText, length, oldTextLength - length);
             remainingText->setIsAnonymous(textObj->isAnonymous());
             remainingText->setStyle(textObj->style());
             if (remainingText->element()) {

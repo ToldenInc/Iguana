@@ -174,12 +174,23 @@ void AttrImpl::childrenChanged()
 
     // update value
     DOMStringImpl *oldVal = m_value;
-    m_value = new DOMStringImpl((QChar *)nullptr, 0);
-    m_value->ref();
+
+    // Size the destination once so multiple text children don't repeatedly
+    // reallocate and copy the attribute's accumulated value.
+    unsigned int valueLength = 0;
+    for (NodeImpl *n = firstChild(); n; n = n->nextSibling()) {
+        valueLength += static_cast<const TextImpl *>(n)->string()->length();
+    }
+
+    QString value;
+    value.reserve(valueLength);
     for (NodeImpl *n = firstChild(); n; n = n->nextSibling()) {
         DOMStringImpl *data = static_cast<const TextImpl *>(n)->string();
-        m_value->append(data);
+        value.append(data->s, data->l);
     }
+
+    m_value = new DOMStringImpl(value.constData(), value.length());
+    m_value->ref();
 
     if (m_element) {
         int curr = id();

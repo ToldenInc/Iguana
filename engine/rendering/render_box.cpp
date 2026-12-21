@@ -290,7 +290,8 @@ void RenderBox::dirtyInlineBoxes(bool fullLayout, bool /*isRootLineBox*/)
 
 short RenderBox::contentWidth() const
 {
-    short w = m_width - style()->borderLeftWidth() - style()->borderRightWidth();
+    const RenderStyle *renderStyle = style();
+    short w = m_width - renderStyle->borderLeftWidth() - renderStyle->borderRightWidth();
     w -= paddingLeft() + paddingRight();
 
     if (m_layer && scrollsOverflowY()) {
@@ -303,7 +304,8 @@ short RenderBox::contentWidth() const
 
 int RenderBox::contentHeight() const
 {
-    int h = m_height - style()->borderTopWidth() - style()->borderBottomWidth();
+    const RenderStyle *renderStyle = style();
+    int h = m_height - renderStyle->borderTopWidth() - renderStyle->borderBottomWidth();
     h -= paddingTop() + paddingBottom();
 
     if (m_layer && scrollsOverflowX()) {

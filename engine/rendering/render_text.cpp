@@ -178,6 +178,9 @@ void InlineTextBox::paint(RenderObject::PaintInfo &i, int tx, int ty)
 
     if (m_len > 0 && i.phase != PaintActionSelection) {
         int endPoint = m_len;
+        DOMStringImpl *textString = renderText()->string();
+        const QChar *textCharacters = textString->s;
+        const unsigned int textLength = textString->l;
         if (m_truncation != cNoTruncation) {
             endPoint = m_truncation - m_start;
         }
@@ -185,7 +188,7 @@ void InlineTextBox::paint(RenderObject::PaintInfo &i, int tx, int ty)
             paintShadow(i.p, font, tx, ty, styleToUse->textShadow());
         }
         if (!haveSelection || sPos != 0 || ePos != m_len) {
-            font->drawText(i.p, m_x + tx, m_y + ty + m_baseline, renderText()->string()->s, renderText()->string()->l, m_start, endPoint,
+            font->drawText(i.p, m_x + tx, m_y + ty + m_baseline, textCharacters, textLength, m_start, endPoint,
                            m_toAdd, m_reversed ? Qt::RightToLeft : Qt::LeftToRight);
         }
     }
