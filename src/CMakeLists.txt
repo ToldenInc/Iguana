@@ -828,6 +828,7 @@ ecm_qt_install_logging_categories(
 
 install(FILES khtml.desktop khtmlimage.desktop
          khtmladaptorpart.desktop DESTINATION  ${KDE_INSTALL_KSERVICES5DIR} )
+endif() # IGUANA_BUILD_KDE_PARTS
 
 # install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.KHtmlPart.xml DESTINATION ${KDE_INSTALL_DBUSINTERFACEDIR} )
 
