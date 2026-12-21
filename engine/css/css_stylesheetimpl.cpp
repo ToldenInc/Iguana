@@ -600,7 +600,8 @@ void MediaListImpl::deleteMedium(const DOMString &oldMedium, int &ec)
     ec = DOMException::NOT_FOUND_ERR;
 
     if (oldQuery) {
-        for (int i = 0; i < m_queries.size(); ++i) {
+        const int queryCount = m_queries.size();
+        for (int i = 0; i < queryCount; ++i) {
             MediaQuery *a = m_queries[i];
             if (*a == *oldQuery) {
                 m_queries.removeAt(i);
