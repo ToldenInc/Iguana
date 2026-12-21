@@ -124,6 +124,12 @@ void RenderBlock::setStyle(RenderStyle *_style)
 
     RenderFlow::setStyle(_style);
 
+    if (_style->display() == FLEX || _style->display() == INLINE_FLEX) {
+        if (childrenInline()) {
+            makeChildrenNonInline();
+        }
+    }
+
     // ### we could save this call when the change only affected
     // non inherited properties
     RenderObject *child = firstChild();
@@ -887,6 +893,10 @@ void RenderBlock::layoutBlock(bool relayoutChildren)
         layoutBlockChildren(relayoutChildren);
     }
 
+    if (style()->display() == FLEX || style()->display() == INLINE_FLEX) {
+        layoutFlexRow();
+    }
+
     // Expand our intrinsic height to encompass floats.
     int toAdd = borderBottom() + paddingBottom();
     if (m_layer && scrollsOverflowX() && style()->height().isAuto()) {
@@ -1569,6 +1579,41 @@ void RenderBlock::handleBottomOfBlock(int top, int bottom, MarginInfo &marginInf
 
     // Update our bottom collapsed margin info.
     setCollapsedBottomMargin(marginInfo);
+}
+
+
+void RenderBlock::layoutFlexRow()
+{
+    // Initial flex formatting context: lay out blockified items on one horizontal
+    // line using their intrinsic preferred widths. Flex grow/shrink and wrapping
+    // are added by the subsequent flex sizing work.
+    const int contentLeft = borderLeft() + paddingLeft();
+    const int contentTop = borderTop() + paddingTop();
+    const int contentRight = m_width - borderRight() - paddingRight();
+    int x = contentLeft;
+    int rowHeight = 0;
+
+    for (RenderObject *child = firstChild(); child; child = child->nextSibling()) {
+        if (child->isFloatingOrPositioned() || !child->isBox()) {
+            continue;
+        }
+
+        RenderBox *item = static_cast<RenderBox *>(child);
+        int itemWidth = item->maxWidth();
+        if (itemWidth <= 0) {
+            itemWidth = item->width();
+        }
+        itemWidth = qMax((int)item->minWidth(), itemWidth);
+        itemWidth = qMin(itemWidth, qMax(0, contentRight - x));
+
+        item->setWidth(itemWidth);
+        item->setPos(x + item->marginLeft(), contentTop + item->marginTop());
+        x += itemWidth + item->marginLeft() + item->marginRight();
+        rowHeight = qMax(rowHeight, item->height() + item->marginTop() + item->marginBottom());
+    }
+
+    m_height = qMax(m_height, contentTop + rowHeight + borderBottom() + paddingBottom());
+    m_overflowHeight = qMax(m_overflowHeight, m_height);
 }
 
 void RenderBlock::layoutBlockChildren(bool relayoutChildren)
