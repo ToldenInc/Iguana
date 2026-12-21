@@ -328,8 +328,20 @@ public:
         FILE,
         HIDDEN,
         IMAGE,
-        BUTTON
+        BUTTON,
+        EMAIL,
+        URL,
+        SEARCH,
+        TEL,
+        NUMBER
     };
+
+    bool isTextField() const
+    {
+        return m_type == TEXT || m_type == PASSWORD || m_type == EMAIL ||
+               m_type == URL || m_type == SEARCH || m_type == TEL ||
+               m_type == NUMBER;
+    }
 
     HTMLInputElementImpl(DocumentImpl *doc, HTMLFormElementImpl *f = nullptr);
     virtual ~HTMLInputElementImpl();
