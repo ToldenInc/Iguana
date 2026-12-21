@@ -1,38 +1,53 @@
-# KHTML
+# Iguana
 
-HTML rendering engine
+Iguana is an independent browser-engine project built from the existing KHTML
+source tree. The DOM, HTML tokenizer/parser, CSS implementation, render tree,
+image pipeline, SVG implementation, and KJS integration remain in `src/`.
+Iguana does not use Chromium, Blink, or WebKit as a rendering backend.
 
-## Introduction
+## Current foundation
 
-KHTML is a web rendering engine, based on the KParts technology and using KJS for JavaScript support.
+This repository is a fork of KDE KHTML. The engine implementation is the
+existing KHTML code under `src/`; it is not the small replacement DOM/parser
+that was briefly added under `engine/`. That parallel scaffold has been
+removed.
 
+The first porting phase is to separate the engine from its original KDE
+application/plugin integration, then replace platform and framework
+dependencies incrementally while retaining the existing engine algorithms.
 
-## Usage
+## Build status
 
-If you are using CMake, you need to have
+The current source still depends on Qt 5, KDE Frameworks 5, and KJS. The
+Windows 10/11 port is in progress; this repository should not yet be considered
+a standalone Windows browser engine.
 
-    find_package(KF5KHtml NO_MODULE)
+The legacy KParts plugin modules are disabled by default. They can be enabled
+for compatibility with existing KDE hosts using:
 
-(or similar) in your CMakeLists.txt file, and you need to link to KF5::KHtml.
+```sh
+cmake -S . -B build -DIGUANA_BUILD_KDE_PARTS=ON
+```
 
-To use KHTML in your application, create an instance of KHTMLPart, embed it in
-your application like any other KPart, and call methods to control what it
-displays:
+A normal configure currently still requires the existing KHTML build
+dependencies. Disabling the plugin modules does not yet remove every KDE
+dependency from the core library.
 
-    QUrl url("https://www.kde.org");
-    KHTMLPart *w = new KHTMLPart();
-    w->openUrl(url);
-    w->view()->resize(500, 400);
-    w->show();
+## Source layout
 
+- `src/dom/`, `src/xml/`: DOM and XML document model
+- `src/html/`: HTML elements, tokenizer, parser, and media elements
+- `src/css/`: CSS parsing and style resolution
+- `src/rendering/`: layout and render tree
+- `src/svg/`: SVG implementation
+- `src/ecma/`, `src/xpath/`: KJS bindings and XPath
+- `src/platform/`, `src/imload/`: platform graphics and image loading
 
-## Alternatives
+## Direction
 
-Note that using KHTMLPart may introduce security vulnerabilities and unnecessary
-bloat to your application.  Qt's text widgets are rich-text capable, and will
-interpret a limited subset of HTML.
+The target platform is Windows 10 and Windows 11. Work should preserve and
+modernize these existing KHTML subsystems rather than introducing parallel
+implementations. KDE-specific host integration is being isolated first; Qt
+and KJS replacement/decoupling will follow as separate, testable changes.
 
-Another option is to use KDEWebKit, WebKit is a fork of KHTML with substantial
-industry support.
-
-
+KHTML's original licensing notices and license files are retained.
