@@ -44,231 +44,267 @@ using namespace DOM;
 // 11 html
 
 const unsigned short DOM::tagPriorityArray[] = {
-    0, // 0
-    1, // ID_A == 1
-    1, // ID_ABBR
-    1, // ID_ACRONYM
-    5, // ID_ADDRESS
-    1, // ID_APPLET
-    0, // ID_AREA
-    1, // ID_AUDIO
-    1, // ID_B
-    0, // ID_BASE
-    0, // ID_BASEFONT
-    1, // ID_BDO
-    1, // ID_BIG
-    5, // ID_BLOCKQUOTE
-    10, // ID_BODY
-    0, // ID_BR
-    1, // ID_BUTTON
-    1, // ID_CANVAS
-    5, // ID_CAPTION
-    5, // ID_CENTER
-    1, // ID_CITE
-    1, // ID_CODE
-    0, // ID_COL
-    1, // ID_COLGROUP
-    5, // ID_DD
-    1, // ID_DEL
-    1, // ID_DFN
-    5, // ID_DIR
-    5, // ID_DIV
-    5, // ID_DL
-    5, // ID_DT
-    1, // ID_EM
-    0, // ID_EMBED
-    5, // ID_FIELDSET
-    1, // ID_FONT
-    3, // ID_FORM
-    0, // ID_FRAME
-    10,// ID_FRAMESET
-    5, // ID_H1
-    5, // ID_H2
-    5, // ID_H3
-    5, // ID_H4
-    5, // ID_H5
-    5, // ID_H6
-    10,// ID_HEAD
-    0, // ID_HR
-    11,// ID_HTML
-    1, // ID_I
-    1, // ID_IFRAME
-    1, // ID_ILAYER
-    0, // ID_IMAGE
-    0, // ID_IMG
-    0, // ID_INPUT
-    1, // ID_INS
-    0, // ID_ISINDEX
-    1, // ID_KBD
-    0, // ID_KEYGEN
-    1, // ID_LABEL
-    1, // ID_LAYER
-    1, // ID_LEGEND
-    5, // ID_LI
-    0, // ID_LINK
-    5, // ID_LISTING
-    1, // ID_MAP
-    5, // ID_MARQUEE
-    5, // ID_MENU
-    0, // ID_META
-    5, // ID_NOBR
-    10,// ID_NOEMBED
-    10,// ID_NOFRAMES
-    3, // ID_NOSCRIPT
-    1, // ID_NOLAYER
-    5, // ID_OBJECT
-    5, // ID_OL
-    1, // ID_OPTGROUP
-    2, // ID_OPTION
-    5, // ID_P
-    0, // ID_PARAM
-    5, // ID_PLAINTEXT
-    5, // ID_PRE
-    1, // ID_Q
-    1, // ID_S
-    1, // ID_SAMP
-    1, // ID_SCRIPT
-    6, // ID_SELECT
-    1, // ID_SMALL
-    0, // ID_SOURCE
-    1, // ID_SPAN
-    1, // ID_STRIKE
-    1, // ID_STRONG
-    1, // ID_STYLE
-    1, // ID_SUB
-    1, // ID_SUP
-    9, // ID_TABLE
-    8, // ID_TBODY
-    6, // ID_TD
-    1, // ID_TEXTAREA
-    8, // ID_TFOOT
-    6, // ID_TH
-    8, // ID_THEAD
-    1, // ID_TITLE
-    7, // ID_TR
-    1, // ID_TT
-    1, // ID_U
-    5, // ID_UL
-    1, // ID_VAR
-    1, // ID_VIDEO
-    0, // ID_WBR
-    5, // ID_XMP
-    0, // ID_TEXT
-    0  // ID_COMMENT
+1, // ID_A == 1
+1, // ID_ABBR
+1, // ID_ACRONYM
+5, // ID_ADDRESS
+1, // ID_APPLET
+0, // ID_AREA
+5, // ID_ARTICLE
+5, // ID_ASIDE
+1, // ID_AUDIO
+1, // ID_B
+0, // ID_BASE
+0, // ID_BASEFONT
+1, // ID_BDO
+1, // ID_BIG
+5, // ID_BLOCKQUOTE
+10, // ID_BODY
+0, // ID_BR
+1, // ID_BUTTON
+1, // ID_CANVAS
+5, // ID_CAPTION
+5, // ID_CENTER
+1, // ID_CITE
+1, // ID_CODE
+0, // ID_COL
+1, // ID_COLGROUP
+0  // ID_COMMENT
+5, // ID_DATALIST
+5, // ID_DD
+1, // ID_DEL
+5, // ID_DETAILS
+1, // ID_DFN
+5, // ID_DIALOG
+5, // ID_DIR
+5, // ID_DIV
+5, // ID_DL
+5, // ID_DT
+1, // ID_EM
+0, // ID_EMBED
+5, // ID_FIELDSET
+5, // ID_FIGCAPTION
+5, // ID_FIGURE
+1, // ID_FONT
+5, // ID_FOOTER
+3, // ID_FORM
+0, // ID_FRAME
+10,// ID_FRAMESET
+5, // ID_H1
+5, // ID_H2
+5, // ID_H3
+5, // ID_H4
+5, // ID_H5
+5, // ID_H6
+10,// ID_HEAD
+5, // ID_HEADER
+0, // ID_HR
+11,// ID_HTML
+1, // ID_I
+1, // ID_IFRAME
+1, // ID_ILAYER
+0, // ID_IMAGE
+0, // ID_IMG
+0, // ID_INPUT
+1, // ID_INS
+0, // ID_ISINDEX
+1, // ID_KBD
+0, // ID_KEYGEN
+1, // ID_LABEL
+1, // ID_LAYER
+1, // ID_LEGEND
+5, // ID_LI
+0, // ID_LINK
+5, // ID_LISTING
+5, // ID_MAIN
+1, // ID_MAP
+5, // ID_MARK
+5, // ID_MARQUEE
+5, // ID_MENU
+0, // ID_META
+5, // ID_METER
+5, // ID_NAV
+5, // ID_NOBR
+10,// ID_NOEMBED
+10,// ID_NOFRAMES
+1, // ID_NOLAYER
+3, // ID_NOSCRIPT
+5, // ID_OBJECT
+5, // ID_OL
+1, // ID_OPTGROUP
+2, // ID_OPTION
+5, // ID_OUTPUT
+5, // ID_P
+0, // ID_PARAM
+5, // ID_PICTURE
+5, // ID_PLAINTEXT
+5, // ID_PRE
+5, // ID_PROGRESS
+1, // ID_Q
+1, // ID_S
+1, // ID_SAMP
+1, // ID_SCRIPT
+5, // ID_SECTION
+6, // ID_SELECT
+1, // ID_SMALL
+0, // ID_SOURCE
+1, // ID_SPAN
+1, // ID_STRIKE
+1, // ID_STRONG
+1, // ID_STYLE
+1, // ID_SUB
+5, // ID_SUMMARY
+1, // ID_SUP
+9, // ID_TABLE
+8, // ID_TBODY
+6, // ID_TD
+0, // ID_TEXT
+1, // ID_TEXTAREA
+8, // ID_TFOOT
+6, // ID_TH
+8, // ID_THEAD
+5, // ID_TIME
+1, // ID_TITLE
+7, // ID_TR
+1, // ID_TT
+1, // ID_U
+5, // ID_UL
+1, // ID_VAR
+1, // ID_VIDEO
+0, // ID_WBR
+5, // ID_XMP
 };
 
 const tagStatus DOM::endTagArray[] = {
-    REQUIRED,  // 0
-    REQUIRED,  // ID_A == 1
-    REQUIRED,  // ID_ABBR
-    REQUIRED,  // ID_ACRONYM
-    REQUIRED,  // ID_ADDRESS
-    REQUIRED,  // ID_APPLET
-    FORBIDDEN, // ID_AREA
-    REQUIRED,  // ID_AUDIO
-    REQUIRED,  // ID_B
-    FORBIDDEN, // ID_BASE
-    FORBIDDEN, // ID_BASEFONT
-    REQUIRED,  // ID_BDO
-    REQUIRED,  // ID_BIG
-    REQUIRED,  // ID_BLOCKQUOTE
-    REQUIRED,  // ID_BODY
-    FORBIDDEN, // ID_BR
-    REQUIRED,  // ID_BUTTON
-    REQUIRED,  // ID_CANVAS
-    REQUIRED,  // ID_CAPTION
-    REQUIRED,  // ID_CENTER
-    REQUIRED,  // ID_CITE
-    REQUIRED,  // ID_CODE
-    FORBIDDEN, // ID_COL
-    OPTIONAL,  // ID_COLGROUP
-    OPTIONAL,  // ID_DD
-    REQUIRED,  // ID_DEL
-    REQUIRED,  // ID_DFN
-    REQUIRED,  // ID_DIR
-    REQUIRED,  // ID_DIV
-    REQUIRED,  // ID_DL
-    OPTIONAL,  // ID_DT
-    REQUIRED,  // ID_EM
-    REQUIRED,  // ID_EMBED
-    REQUIRED,  // ID_FIELDSET
-    REQUIRED,  // ID_FONT
-    REQUIRED,  // ID_FORM
-    FORBIDDEN, // ID_FRAME
-    REQUIRED,  // ID_FRAMESET
-    REQUIRED,  // ID_H1
-    REQUIRED,  // ID_H2
-    REQUIRED,  // ID_H3
-    REQUIRED,  // ID_H4
-    REQUIRED,  // ID_H5
-    REQUIRED,  // ID_H6
-    OPTIONAL,  // ID_HEAD
-    FORBIDDEN, // ID_HR
-    REQUIRED,  // ID_HTML
-    REQUIRED,  // ID_I
-    REQUIRED,  // ID_IFRAME
-    REQUIRED,  // ID_ILAYER
-    FORBIDDEN, // ID_IMAGE
-    FORBIDDEN, // ID_IMG
-    FORBIDDEN, // ID_INPUT
-    REQUIRED,  // ID_INS
-    FORBIDDEN, // ID_ISINDEX
-    REQUIRED,  // ID_KBD
-    REQUIRED,  // ID_KEYGEN
-    REQUIRED,  // ID_LABEL
-    REQUIRED,  // ID_LAYER
-    REQUIRED,  // ID_LEGEND
-    OPTIONAL,  // ID_LI
-    FORBIDDEN, // ID_LINK
-    REQUIRED,  // ID_LISTING
-    REQUIRED,  // ID_MAP
-    REQUIRED,  // ID_MARQUEE
-    REQUIRED,  // ID_MENU
-    FORBIDDEN, // ID_META
-    REQUIRED,  // ID_NOBR
-    REQUIRED,  // ID_NOEMBED
-    REQUIRED,  // ID_NOFRAMES
-    REQUIRED,  // ID_NOSCRIPT
-    REQUIRED,  // ID_NOLAYER
-    REQUIRED,  // ID_OBJECT
-    REQUIRED,  // ID_OL
-    REQUIRED,  // ID_OPTGROUP
-    OPTIONAL,  // ID_OPTION
-    OPTIONAL,  // ID_P
-    FORBIDDEN, // ID_PARAM
-    REQUIRED,  // ID_PLAINTEXT
-    REQUIRED,  // ID_PRE
-    REQUIRED,  // ID_Q
-    REQUIRED,  // ID_S
-    REQUIRED,  // ID_SAMP
-    REQUIRED,  // ID_SCRIPT
-    REQUIRED,  // ID_SELECT
-    REQUIRED,  // ID_SMALL
-    FORBIDDEN, // ID_SOURCE
-    REQUIRED,  // ID_SPAN
-    REQUIRED,  // ID_STRIKE
-    REQUIRED,  // ID_STRONG
-    REQUIRED,  // ID_STYLE
-    REQUIRED,  // ID_SUB
-    REQUIRED,  // ID_SUP
-    REQUIRED,  // ID_TABLE
-    OPTIONAL,  // ID_TBODY
-    OPTIONAL,  // ID_TD
-    REQUIRED,  // ID_TEXTAREA
-    OPTIONAL,  // ID_TFOOT
-    OPTIONAL,  // ID_TH
-    OPTIONAL,  // ID_THEAD
-    REQUIRED,  // ID_TITLE
-    OPTIONAL,  // ID_TR
-    REQUIRED,  // ID_TT
-    REQUIRED,  // ID_U
-    REQUIRED,  // ID_UL
-    REQUIRED,  // ID_VAR
-    REQUIRED,  // ID_VIDEO
-    FORBIDDEN, // ID_WBR
-    REQUIRED,  // ID_XMP
-    REQUIRED,  // ID_TEXT
-    REQUIRED   // ID_COMMENT
+REQUIRED,  // ID_A == 1
+REQUIRED,  // ID_ABBR
+REQUIRED,  // ID_ACRONYM
+REQUIRED,  // ID_ADDRESS
+REQUIRED,  // ID_APPLET
+FORBIDDEN, // ID_AREA
+REQUIRED, // ID_ARTICLE
+REQUIRED, // ID_ASIDE
+REQUIRED,  // ID_AUDIO
+REQUIRED,  // ID_B
+FORBIDDEN, // ID_BASE
+FORBIDDEN, // ID_BASEFONT
+REQUIRED,  // ID_BDO
+REQUIRED,  // ID_BIG
+REQUIRED,  // ID_BLOCKQUOTE
+REQUIRED,  // ID_BODY
+FORBIDDEN, // ID_BR
+REQUIRED,  // ID_BUTTON
+REQUIRED,  // ID_CANVAS
+REQUIRED,  // ID_CAPTION
+REQUIRED,  // ID_CENTER
+REQUIRED,  // ID_CITE
+REQUIRED,  // ID_CODE
+FORBIDDEN, // ID_COL
+OPTIONAL,  // ID_COLGROUP
+REQUIRED   // ID_COMMENT
+REQUIRED, // ID_DATALIST
+OPTIONAL,  // ID_DD
+REQUIRED,  // ID_DEL
+REQUIRED, // ID_DETAILS
+REQUIRED,  // ID_DFN
+REQUIRED, // ID_DIALOG
+REQUIRED,  // ID_DIR
+REQUIRED,  // ID_DIV
+REQUIRED,  // ID_DL
+OPTIONAL,  // ID_DT
+REQUIRED,  // ID_EM
+REQUIRED,  // ID_EMBED
+REQUIRED,  // ID_FIELDSET
+REQUIRED, // ID_FIGCAPTION
+REQUIRED, // ID_FIGURE
+REQUIRED,  // ID_FONT
+REQUIRED, // ID_FOOTER
+REQUIRED,  // ID_FORM
+FORBIDDEN, // ID_FRAME
+REQUIRED,  // ID_FRAMESET
+REQUIRED,  // ID_H1
+REQUIRED,  // ID_H2
+REQUIRED,  // ID_H3
+REQUIRED,  // ID_H4
+REQUIRED,  // ID_H5
+REQUIRED,  // ID_H6
+OPTIONAL,  // ID_HEAD
+REQUIRED, // ID_HEADER
+FORBIDDEN, // ID_HR
+REQUIRED,  // ID_HTML
+REQUIRED,  // ID_I
+REQUIRED,  // ID_IFRAME
+REQUIRED,  // ID_ILAYER
+FORBIDDEN, // ID_IMAGE
+FORBIDDEN, // ID_IMG
+FORBIDDEN, // ID_INPUT
+REQUIRED,  // ID_INS
+FORBIDDEN, // ID_ISINDEX
+REQUIRED,  // ID_KBD
+REQUIRED,  // ID_KEYGEN
+REQUIRED,  // ID_LABEL
+REQUIRED,  // ID_LAYER
+REQUIRED,  // ID_LEGEND
+OPTIONAL,  // ID_LI
+FORBIDDEN, // ID_LINK
+REQUIRED,  // ID_LISTING
+REQUIRED, // ID_MAIN
+REQUIRED,  // ID_MAP
+REQUIRED, // ID_MARK
+REQUIRED,  // ID_MARQUEE
+REQUIRED,  // ID_MENU
+FORBIDDEN, // ID_META
+REQUIRED, // ID_METER
+REQUIRED, // ID_NAV
+REQUIRED,  // ID_NOBR
+REQUIRED,  // ID_NOEMBED
+REQUIRED,  // ID_NOFRAMES
+REQUIRED,  // ID_NOLAYER
+REQUIRED,  // ID_NOSCRIPT
+REQUIRED,  // ID_OBJECT
+REQUIRED,  // ID_OL
+REQUIRED,  // ID_OPTGROUP
+OPTIONAL,  // ID_OPTION
+REQUIRED, // ID_OUTPUT
+OPTIONAL,  // ID_P
+FORBIDDEN, // ID_PARAM
+REQUIRED, // ID_PICTURE
+REQUIRED,  // ID_PLAINTEXT
+REQUIRED,  // ID_PRE
+REQUIRED, // ID_PROGRESS
+REQUIRED,  // ID_Q
+REQUIRED,  // ID_S
+REQUIRED,  // ID_SAMP
+REQUIRED,  // ID_SCRIPT
+REQUIRED, // ID_SECTION
+REQUIRED,  // ID_SELECT
+REQUIRED,  // ID_SMALL
+FORBIDDEN, // ID_SOURCE
+REQUIRED,  // ID_SPAN
+REQUIRED,  // ID_STRIKE
+REQUIRED,  // ID_STRONG
+REQUIRED,  // ID_STYLE
+REQUIRED,  // ID_SUB
+REQUIRED, // ID_SUMMARY
+REQUIRED,  // ID_SUP
+REQUIRED,  // ID_TABLE
+OPTIONAL,  // ID_TBODY
+OPTIONAL,  // ID_TD
+REQUIRED,  // ID_TEXT
+REQUIRED,  // ID_TEXTAREA
+OPTIONAL,  // ID_TFOOT
+OPTIONAL,  // ID_TH
+OPTIONAL,  // ID_THEAD
+REQUIRED, // ID_TIME
+REQUIRED,  // ID_TITLE
+OPTIONAL,  // ID_TR
+REQUIRED,  // ID_TT
+REQUIRED,  // ID_U
+REQUIRED,  // ID_UL
+REQUIRED,  // ID_VAR
+REQUIRED,  // ID_VIDEO
+FORBIDDEN, // ID_WBR
+REQUIRED,  // ID_XMP
 };
 
 // This a combination of HTML4.dtd XHTML11.dtd and various extensions
@@ -364,6 +400,17 @@ static const ushort tag_list_block[] = {
     ID_XMP,         // ?
     ID_CENTER,      // legacy
     // other
+    ID_ARTICLE,
+    ID_ASIDE,
+    ID_DETAILS,
+    ID_DIALOG,
+    ID_FIGCAPTION,
+    ID_FIGURE,
+    ID_FOOTER,
+    ID_HEADER,
+    ID_MAIN,
+    ID_NAV,
+    ID_SECTION,
     ID_DIV,
     ID_FIELDSET,
     ID_TABLE,
@@ -549,6 +596,17 @@ bool DOM::checkChild(ushort tagID, ushort childID, bool strict)
         // DT: %inline *
         return check_inline(childID, strict) ||
                (!strict && check_block(childID, true) && childID != ID_DL);
+    case ID_ARTICLE:
+    case ID_ASIDE:
+    case ID_DETAILS:
+    case ID_DIALOG:
+    case ID_FIGCAPTION:
+    case ID_FIGURE:
+    case ID_FOOTER:
+    case ID_HEADER:
+    case ID_MAIN:
+    case ID_NAV:
+    case ID_SECTION:
     case ID_LI:
     case ID_DIV:
     case ID_SPAN:
