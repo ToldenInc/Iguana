@@ -748,8 +748,9 @@ ecm_generate_headers(KHtml_HEADERS
 )
 
 install(TARGETS khtmlpart  DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf5/parts)
+endif()
 
-
+if(IGUANA_BUILD_KDE_PARTS)
 ########### next target ###############
 
 # Note that khtmlimage.cpp is part of libkhtml because it uses internal objects (render tree and loader)
@@ -769,7 +770,7 @@ add_library(khtmladaptorpart MODULE khtmladaptorpart.cpp)
 target_link_libraries(khtmladaptorpart KF5::Parts KF5::JS KF5::I18n KF5::XmlGui)
 
 install(TARGETS khtmladaptorpart DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf5/parts)
-
+endif() # IGUANA_BUILD_KDE_PARTS
 
 ########### install files ###############
 
@@ -826,9 +827,10 @@ ecm_qt_install_logging_categories(
     DESTINATION ${KDE_INSTALL_LOGGINGCATEGORIESDIR}
 )
 
-install(FILES khtml.desktop khtmlimage.desktop
-         khtmladaptorpart.desktop DESTINATION  ${KDE_INSTALL_KSERVICES5DIR} )
-endif() # IGUANA_BUILD_KDE_PARTS
+if(IGUANA_BUILD_KDE_PARTS)
+  install(FILES khtml.desktop khtmlimage.desktop khtmladaptorpart.desktop
+          DESTINATION ${KDE_INSTALL_KSERVICES5DIR})
+endif()
 
 # install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.KHtmlPart.xml DESTINATION ${KDE_INSTALL_DBUSINTERFACEDIR} )
 
