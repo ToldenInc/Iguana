@@ -118,6 +118,7 @@ public:
         PseudoNthOfType,
         PseudoNthLastOfType,
         PseudoOnlyOfType,
+        PseudoAnyLink,
         PseudoLink,
         PseudoVisited,
         PseudoHover,
