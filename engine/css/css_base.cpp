@@ -250,6 +250,8 @@ void CSSSelector::extractPseudoType() const
                 element = compat = true;
             } else if (value == "first-of-type") {
                 _pseudoType = PseudoFirstOfType;
+            } else if (value == "focus-within") {
+                _pseudoType = PseudoFocusWithin;
             } else if (value == "focus" || value == "focus-visible") {
                 // KHTML tracks the focused element, but does not yet track
                 // keyboard versus pointer modality. Treat :focus-visible as
