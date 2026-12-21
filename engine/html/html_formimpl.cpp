@@ -1503,7 +1503,7 @@ void HTMLInputElementImpl::select()
         return;
     }
 
-    if (m_type == TEXT || m_type == PASSWORD) {
+    if (isTextField()) {
         static_cast<RenderLineEdit *>(m_render)->select();
     } else if (m_type == FILE) {
         static_cast<RenderFileButton *>(m_render)->select();
@@ -1990,7 +1990,7 @@ void HTMLInputElementImpl::setValue(DOMString val)
     if (m_type == RADIO || m_type == CHECKBOX) {
         setAttribute(ATTR_VALUE, m_value);
     }
-    if (m_type == TEXT && m_render) {
+    if (isTextField() && m_render) {
         m_render->updateFromElement();
     }
     setChanged();
