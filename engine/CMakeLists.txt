@@ -591,7 +591,6 @@ target_link_libraries(KF5KHtml
     ${GIF_LIBRARIES}
     ${PNG_LIBRARIES}
     Qt5::PrintSupport
-    KF5::Archive
     KF5::SonnetCore
     KF5::WidgetsAddons
     KF5::WindowSystem
