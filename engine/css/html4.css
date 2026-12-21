@@ -137,6 +137,32 @@ map {
 	display: inline;
 }
 
+/* HTML5 sectioning and flow-content elements. */
+article, aside, details, dialog, figure, footer, header, main, nav, section {
+        display: block;
+}
+
+figcaption, summary {
+        display: block;
+}
+
+mark {
+        background-color: yellow;
+        color: black;
+}
+
+time, output, picture {
+        display: inline;
+}
+
+meter, progress {
+        display: inline-block;
+}
+
+datalist {
+        display: none;
+}
+
 /*
  * heading elements
  */
