@@ -459,7 +459,7 @@ void HTMLTokenizer::scriptHandler()
         if (cs) {
             cachedScript.enqueue(cs);
             pendingQueue.push(src);
-            int scriptCount = cachedScript.count();
+            const int scriptCount = cachedScript.count();
             setSrc(TokenizerString());
             rawContentSize = rawContentResync = 0;
             cs->ref(this);
