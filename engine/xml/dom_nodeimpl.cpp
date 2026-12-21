@@ -254,24 +254,11 @@ DOMString NodeImpl::textContent() const
         return DOMString();
     }
 
-    // DOMString::operator+= copies the accumulated buffer on every append.
-    // Count descendant text first so the result can be assembled in linear time.
-    int totalLength = 0;
-    for (NodeImpl *node = firstChild(); node; node = node->traverseNextNode(const_cast<NodeImpl *>(this))) {
-        const unsigned short type = node->nodeType();
-        if (type == Node::TEXT_NODE || type == Node::CDATA_SECTION_NODE) {
-            totalLength += node->nodeValue().length();
-        }
-    }
-
-    if (!totalLength) {
-        return DOMString("");
-    }
-
+    // Append directly to QString: DOMString::operator+= copies the
+    // accumulated buffer on every append, making large text subtrees quadratic.
     QString result;
-    result.reserve(totalLength);
-
-    for (NodeImpl *node = firstChild(); node; node = node->traverseNextNode(const_cast<NodeImpl *>(this))) {
+    NodeImpl *const root = const_cast<NodeImpl *>(this);
+    for (NodeImpl *node = firstChild(); node; node = node->traverseNextNode(root)) {
         const unsigned short type = node->nodeType();
         if (type == Node::TEXT_NODE || type == Node::CDATA_SECTION_NODE) {
             DOMString value = node->nodeValue();
