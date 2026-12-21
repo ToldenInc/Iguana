@@ -395,7 +395,8 @@ void ProspectiveTokenizer::tokenize(const TokenizerString &source)
                 QVector<QChar> tmpString;
                 QChar tmpChar = 0;
                 bool match = true;
-                for (unsigned n = 0; n < m_lastStartTag.size() + 1; n++) {
+                const unsigned tagLength = m_lastStartTag.size();
+                for (unsigned n = 0; n <= tagLength; ++n) {
                     tmpChar = m_source->toLower();
                     if (n < m_lastStartTag.size() && tmpChar != m_lastStartTag[n]) {
                         match = false;
