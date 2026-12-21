@@ -1377,8 +1377,8 @@ void RenderText::calcMinMaxWidth()
     // ### not 100% correct for first-line
     const Font *f = htmlFont(false);
     int wordSpacing = style()->wordSpacing();
-    const bool autoWrap = autoWrap;
-    const bool preserveLF = preserveLF;
+    const bool autoWrap = style()->autoWrap();
+    const bool preserveLF = style()->preserveLF();
     int len = str->l;
 
     // Find the final non-whitespace character once. The old per-word suffix
