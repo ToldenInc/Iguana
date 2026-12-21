@@ -1895,7 +1895,8 @@ static QString quoteAndEscapeNonPrintables(const QString &s)
 {
     QString result;
     result += '"';
-    for (int i = 0; i != s.length(); ++i) {
+    const int stringLength = s.length();
+    for (int i = 0; i != stringLength; ++i) {
         QChar c = s.at(i);
         if (c == '\\') {
             result += "\\\\";
