@@ -51,6 +51,7 @@
 #include <QMouseEvent>
 #include <QKeyEvent>
 #include <QEvent>
+#include <QString>
 
 #if 0
 // from khtml_caret_p.h
@@ -243,20 +244,8 @@ DOMString NodeImpl::textContent() const
     case Node::ATTRIBUTE_NODE:
     case Node::ENTITY_NODE:
     case Node::ENTITY_REFERENCE_NODE:
-    case Node::DOCUMENT_FRAGMENT_NODE: {
-        DOMString s = "";
-
-        for (NodeImpl *child = firstChild(); child; child = child->nextSibling()) {
-            if (child->nodeType() == Node::COMMENT_NODE ||
-                    child->nodeType() == Node::PROCESSING_INSTRUCTION_NODE) {
-                continue;
-            }
-
-            s += child->textContent();
-        }
-
-        return s;
-    }
+    case Node::DOCUMENT_FRAGMENT_NODE:
+        break;
 
     case Node::DOCUMENT_NODE:
     case Node::DOCUMENT_TYPE_NODE:
@@ -264,6 +253,33 @@ DOMString NodeImpl::textContent() const
     default:
         return DOMString();
     }
+
+    // DOMString::operator+= copies the accumulated buffer on every append.
+    // Count descendant text first so the result can be assembled in linear time.
+    int totalLength = 0;
+    for (NodeImpl *node = firstChild(); node; node = node->traverseNextNode(const_cast<NodeImpl *>(this))) {
+        const unsigned short type = node->nodeType();
+        if (type == Node::TEXT_NODE || type == Node::CDATA_SECTION_NODE) {
+            totalLength += node->nodeValue().length();
+        }
+    }
+
+    if (!totalLength) {
+        return DOMString("");
+    }
+
+    QString result;
+    result.reserve(totalLength);
+
+    for (NodeImpl *node = firstChild(); node; node = node->traverseNextNode(const_cast<NodeImpl *>(this))) {
+        const unsigned short type = node->nodeType();
+        if (type == Node::TEXT_NODE || type == Node::CDATA_SECTION_NODE) {
+            DOMString value = node->nodeValue();
+            result.append(value.unicode(), value.length());
+        }
+    }
+
+    return DOMString(result);
 }
 
 void NodeImpl::setTextContent(const DOMString &text, int &ec)
