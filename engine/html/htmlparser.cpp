@@ -1343,6 +1343,17 @@ void KHTMLParser::processCloseTag(Token *t)
         }
         break;
     case ID_ADDRESS+ID_CLOSE_TAG:
+    case ID_ARTICLE+ID_CLOSE_TAG:
+    case ID_ASIDE+ID_CLOSE_TAG:
+    case ID_DETAILS+ID_CLOSE_TAG:
+    case ID_DIALOG+ID_CLOSE_TAG:
+    case ID_FIGCAPTION+ID_CLOSE_TAG:
+    case ID_FIGURE+ID_CLOSE_TAG:
+    case ID_FOOTER+ID_CLOSE_TAG:
+    case ID_HEADER+ID_CLOSE_TAG:
+    case ID_MAIN+ID_CLOSE_TAG:
+    case ID_NAV+ID_CLOSE_TAG:
+    case ID_SECTION+ID_CLOSE_TAG:
 //    case ID_ARTICLE+ID_CLOSE_TAG:
     case ID_BLOCKQUOTE+ID_CLOSE_TAG:
     case ID_CENTER+ID_CLOSE_TAG:
