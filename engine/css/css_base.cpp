@@ -294,7 +294,9 @@ void CSSSelector::extractPseudoType() const
             }
             break;
         case 'o':
-            if (value == "only-child") {
+            if (value == "optional") {
+                _pseudoType = PseudoOptional;
+            } else             if (value == "only-child") {
                 _pseudoType = PseudoOnlyChild;
             } else if (value == "only-of-type") {
                 _pseudoType = PseudoOnlyOfType;
@@ -308,6 +310,8 @@ void CSSSelector::extractPseudoType() const
         case 'r':
             if (value == "root") {
                 _pseudoType = PseudoRoot;
+            } else if (value == "required") {
+                _pseudoType = PseudoRequired;
             } else if (value == "read-only") {
                 _pseudoType = PseudoReadOnly;
             } else if (value == "read-write") {
