@@ -124,22 +124,27 @@ void RenderBox::restructureParentFlow()
 static inline bool overflowAppliesTo(RenderObject *o)
 {
     // css 2.1-11.1.1
-    // 1) overflow only applies to non-replaced block-level elements, table cells, and inline-block elements
-    if (o->isRenderBlock() || o->isTableRow() || o->isTableSection())
-        // 2) overflow on root applies to the viewport (cf. KHTMLView::layout)
-        if (!o->isRoot())
-            // 3) overflow on body may apply to the viewport...
-            if (!o->isBody()
-                    // ...but only for HTML documents...
-                    || !o->document()->isHTMLDocument()
-                    // ...and only when the root has a visible overflow
-                    || !o->document()->documentElement()->renderer()
-                    || !o->document()->documentElement()->renderer()->style()
-                    ||  o->document()->documentElement()->renderer()->style()->hidesOverflow()) {
-                return true;
-            }
+    if (!o->isRenderBlock() && !o->isTableRow() && !o->isTableSection()) {
+        return false;
+    }
 
-    return false;
+    // Overflow on the root applies to the viewport.
+    if (o->isRoot()) {
+        return false;
+    }
+
+    // Body overflow applies to the viewport only for HTML documents whose
+    // root element has a renderer with visible overflow.
+    if (o->isBody() && o->document()->isHTMLDocument()) {
+        ElementImpl *documentElement = o->document()->documentElement();
+        RenderObject *rootRenderer = documentElement ? documentElement->renderer() : nullptr;
+        const RenderStyle *rootStyle = rootRenderer ? rootRenderer->style() : nullptr;
+        if (rootStyle && !rootStyle->hidesOverflow()) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 void RenderBox::setStyle(RenderStyle *_style)
@@ -206,8 +211,10 @@ void RenderBox::setStyle(RenderStyle *_style)
         m_layer->styleChanged();
     }
 
-    if (style()->outlineWidth() > 0 && style()->outlineSize() > maximalOutlineSize(PaintActionOutline)) {
-        static_cast<RenderCanvas *>(document()->renderer())->setMaximalOutlineSize(style()->outlineSize());
+    const int outlineWidth = _style->outlineWidth();
+    const int outlineSize = _style->outlineSize();
+    if (outlineWidth > 0 && outlineSize > maximalOutlineSize(PaintActionOutline)) {
+        static_cast<RenderCanvas *>(document()->renderer())->setMaximalOutlineSize(outlineSize);
     }
     if (affectsParent) {
         restructureParentFlow();

@@ -128,13 +128,14 @@ void RenderBlock::setStyle(RenderStyle *_style)
     // non inherited properties
     RenderObject *child = firstChild();
     while (child != nullptr) {
+        RenderObject *nextChild = child->nextSibling();
         if (child->isAnonymousBlock()) {
             RenderStyle *newStyle = new RenderStyle();
             newStyle->inheritFrom(style());
             newStyle->setDisplay(BLOCK);
             child->setStyle(newStyle);
         }
-        child = child->nextSibling();
+        child = nextChild;
     }
 
     if (attached()) {

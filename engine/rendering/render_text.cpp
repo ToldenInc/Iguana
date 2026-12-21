@@ -142,12 +142,13 @@ RenderObject::SelectionState InlineTextBox::selectionState()
 
 void InlineTextBox::paint(RenderObject::PaintInfo &i, int tx, int ty)
 {
-    if (object()->isBR() || object()->style()->visibility() != VISIBLE ||
+    RenderObject *renderObject = object();
+    if (renderObject->isBR() || renderObject->style()->visibility() != VISIBLE ||
             m_truncation == cFullTruncation || i.phase == PaintActionOutline) {
         return;
     }
 
-    if (i.phase == PaintActionSelection && object()->selectionState() == RenderObject::SelectionNone)
+    if (i.phase == PaintActionSelection && renderObject->selectionState() == RenderObject::SelectionNone)
         // When only painting the selection, don't bother to paint if there is none.
     {
         return;
@@ -160,7 +161,7 @@ void InlineTextBox::paint(RenderObject::PaintInfo &i, int tx, int ty)
     }
 
     // Set our font.
-    RenderStyle *styleToUse = object()->style(m_firstLine);
+    RenderStyle *styleToUse = renderObject->style(m_firstLine);
     int d = styleToUse->textDecorationsInEffect();
     if (styleToUse->font() != i.p->font()) {
         i.p->setFont(styleToUse->font());
@@ -171,7 +172,7 @@ void InlineTextBox::paint(RenderObject::PaintInfo &i, int tx, int ty)
     // Now calculate startPos and endPos, for painting selection.
     // We paint selection while endPos > 0
     int ePos = 0, sPos = 0;
-    if (haveSelection && !object()->canvas()->staticMode()) {
+    if (haveSelection && !renderObject->canvas()->staticMode()) {
         selectionStartEnd(sPos, ePos);
     }
     i.p->setPen(styleToUse->color());
