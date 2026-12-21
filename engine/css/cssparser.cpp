@@ -332,7 +332,8 @@ QList<DOM::CSSSelector *> CSSParser::parseSelectorList(DOM::DocumentImpl *doc, c
 
     // Make sure to detect problems with pseudos, too
     bool ok = true;
-    for (int i = 0; i < selectors.size(); ++i) {
+    const int selectorCount = selectors.size();
+    for (int i = 0; i < selectorCount; ++i) {
         // we need to check not only us, but also other things we're connected to via
         // combinators
         for (DOM::CSSSelector *sel = selectors[i]; sel; sel = sel->tagHistory) {
