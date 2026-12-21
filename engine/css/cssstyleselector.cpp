@@ -2066,6 +2066,15 @@ bool CSSStyleSelector::checkSimpleSelector(DOM::CSSSelector *sel, DOM::ElementIm
             }
             break;
         }
+        case CSSSelector::PseudoRequired:
+        case CSSSelector::PseudoOptional: {
+            if (e->isHTMLElement() &&
+                    (e->id() == ID_INPUT || e->id() == ID_SELECT || e->id() == ID_TEXTAREA)) {
+                const bool required = !e->getAttribute(ATTR_REQUIRED).isNull();
+                return sel->pseudoType() == CSSSelector::PseudoRequired ? required : !required;
+            }
+            return false;
+        }
         case CSSSelector::PseudoReadWrite:
             if (e->isGenericFormElement()) {
                 HTMLGenericFormElementImpl *fe = static_cast<HTMLGenericFormElementImpl *>(e);
