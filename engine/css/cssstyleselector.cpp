@@ -2068,12 +2068,39 @@ bool CSSStyleSelector::checkSimpleSelector(DOM::CSSSelector *sel, DOM::ElementIm
         }
         case CSSSelector::PseudoRequired:
         case CSSSelector::PseudoOptional: {
-            if (e->isHTMLElement() &&
-                    (e->id() == ID_INPUT || e->id() == ID_SELECT || e->id() == ID_TEXTAREA)) {
-                const bool required = !e->getAttribute(ATTR_REQUIRED).isNull();
-                return sel->pseudoType() == CSSSelector::PseudoRequired ? required : !required;
+            bool candidate = false;
+            if (e->isHTMLElement()) {
+                if (e->id() == ID_SELECT || e->id() == ID_TEXTAREA) {
+                    candidate = true;
+                } else if (e->id() == ID_INPUT) {
+                    const HTMLInputElementImpl::typeEnum type =
+                        static_cast<HTMLInputElementImpl *>(e)->inputType();
+                    switch (type) {
+                    case HTMLInputElementImpl::TEXT:
+                    case HTMLInputElementImpl::PASSWORD:
+                    case HTMLInputElementImpl::CHECKBOX:
+                    case HTMLInputElementImpl::RADIO:
+                    case HTMLInputElementImpl::FILE:
+                    case HTMLInputElementImpl::EMAIL:
+                    case HTMLInputElementImpl::URL:
+                    case HTMLInputElementImpl::SEARCH:
+                    case HTMLInputElementImpl::TEL:
+                    case HTMLInputElementImpl::NUMBER:
+                        candidate = true;
+                        break;
+                    default:
+                        // Hidden, button, submit, reset, and image inputs are
+                        // barred from constraint validation and are neither
+                        // required nor optional.
+                        break;
+                    }
+                }
             }
-            return false;
+            if (!candidate) {
+                return false;
+            }
+            const bool required = !e->getAttribute(ATTR_REQUIRED).isNull();
+            return sel->pseudoType() == CSSSelector::PseudoRequired ? required : !required;
         }
         case CSSSelector::PseudoReadWrite:
             if (e->isGenericFormElement()) {
