@@ -165,6 +165,7 @@ public:
     void layout() override;
     void layoutBlock(bool relayoutChildren);
     void layoutBlockChildren(bool relayoutChildren);
+    void layoutFlexRow();
     void layoutInlineChildren(bool relayoutChildren, int breakBeforeLine = 0);
 
     void layoutPositionedObjects(bool relayoutChildren);
