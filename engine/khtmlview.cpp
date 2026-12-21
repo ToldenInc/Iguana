@@ -62,7 +62,6 @@
 #include <kcursor.h>
 #include "khtml_debug.h"
 #include <kiconloader.h>
-#include <knotification.h>
 #include <kconfig.h>
 #include <../khtml_version.h>
 

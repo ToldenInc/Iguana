@@ -597,7 +597,6 @@ target_link_libraries(KF5KHtml
     KF5::WidgetsAddons
     KF5::WindowSystem
     KF5::IconThemes
-    KF5::Notifications
     KF5::Bookmarks
     KF5::KIOWidgets # KUrlRequester
 )
