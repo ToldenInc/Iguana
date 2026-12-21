@@ -149,9 +149,10 @@ static inline bool overflowAppliesTo(RenderObject *o)
 
 void RenderBox::setStyle(RenderStyle *_style)
 {
+    RenderObject *parentObject = parent();
     bool affectsParent = style() && isFloatingOrPositioned() &&
                          (!_style->isFloating() && _style->position() != PABSOLUTE && _style->position() != PFIXED) &&
-                         parent() && (parent()->isBlockFlow() || parent()->isInlineFlow());
+                         parentObject && (parentObject->isBlockFlow() || parentObject->isInlineFlow());
 
     RenderContainer::setStyle(_style);
 

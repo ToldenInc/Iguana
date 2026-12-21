@@ -99,14 +99,15 @@ void InlineTextBox::operator delete(void *ptr, size_t sz)
 
 void InlineTextBox::selectionStartEnd(int &sPos, int &ePos)
 {
+    RenderText *text = renderText();
     int startPos, endPos;
     if (object()->selectionState() == RenderObject::SelectionInside) {
         startPos = 0;
-        endPos = renderText()->string()->l;
+        endPos = text->string()->l;
     } else {
-        renderText()->selectionStartEnd(startPos, endPos);
+        text->selectionStartEnd(startPos, endPos);
         if (object()->selectionState() == RenderObject::SelectionStart) {
-            endPos = renderText()->string()->l;
+            endPos = text->string()->l;
         } else if (object()->selectionState() == RenderObject::SelectionEnd) {
             startPos = 0;
         }
@@ -118,11 +119,12 @@ void InlineTextBox::selectionStartEnd(int &sPos, int &ePos)
 
 RenderObject::SelectionState InlineTextBox::selectionState()
 {
+    RenderText *text = renderText();
     RenderObject::SelectionState state = object()->selectionState();
     if (state == RenderObject::SelectionStart || state == RenderObject::SelectionEnd ||
             state == RenderObject::SelectionBoth) {
         int startPos, endPos;
-        renderText()->selectionStartEnd(startPos, endPos);
+        text->selectionStartEnd(startPos, endPos);
 
         bool start = (state != RenderObject::SelectionEnd && startPos >= m_start && startPos < m_start + m_len);
         bool end = (state != RenderObject::SelectionStart && endPos > m_start && endPos <= m_start + m_len);
