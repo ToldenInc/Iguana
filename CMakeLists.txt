@@ -4,6 +4,12 @@ set(KF_VERSION "5.117.0") # handled by release scripts
 set(KF_DEP_VERSION "5.116.0") # handled by release scripts
 project(Iguana VERSION ${KF_VERSION})
 
+# KHTML uses modern C++11/14 language features; make the requirement explicit
+# so older compiler defaults (notably MSVC) do not silently select a mode
+# that is too old for the engine.
+set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 include(FeatureSummary)
 find_package(ECM 5.116.0  NO_MODULE)
 set_package_properties(ECM PROPERTIES TYPE REQUIRED DESCRIPTION "Extra CMake Modules." URL "https://commits.kde.org/extra-cmake-modules")
@@ -18,7 +24,13 @@ include(ECMGenerateHeaders)
 
 
 set(REQUIRED_QT_VERSION 5.15.2)
-find_package(Qt5 "${REQUIRED_QT_VERSION}" CONFIG REQUIRED Widgets Network DBus PrintSupport Xml)
+set(IGUANA_QT_COMPONENTS Widgets Network PrintSupport Xml)
+# QtDBus is a Unix integration module and is not available in standard
+# Windows Qt builds. The engine does not directly use it on Windows.
+if(UNIX)
+  list(APPEND IGUANA_QT_COMPONENTS DBus)
+endif()
+find_package(Qt5 "${REQUIRED_QT_VERSION}" CONFIG REQUIRED ${IGUANA_QT_COMPONENTS})
 include(KDEInstallDirs)
 include(KDEFrameworkCompilerSettings NO_POLICY_SCOPE)
 include(KDECMakeSettings)
