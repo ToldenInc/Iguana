@@ -3257,7 +3257,8 @@ void RenderObject::updateWidgetMasks()
 #ifdef MASK_DEBUG
                 QVector<QRect> ar = r.rects();
                 qCDebug(KHTML_LOG) << "|| Setting widget mask for " << curr->information();
-                for (int i = 0; i < ar.size(); ++i) {
+                const int rectCount = ar.size();
+                for (int i = 0; i < rectCount; ++i) {
                     qCDebug(KHTML_LOG) << "		" <<  ar[i];
                 }
 #endif
