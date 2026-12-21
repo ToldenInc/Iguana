@@ -392,19 +392,21 @@ void ProspectiveTokenizer::tokenize(const TokenizerString &source)
                 if ((unsigned)m_source.length() < m_lastStartTag.size() + 1) {
                     return;
                 }
-                QVector<QChar> tmpString;
                 QChar tmpChar = 0;
                 bool match = true;
                 const unsigned tagLength = m_lastStartTag.size();
+
+                // Probe a shallow TokenizerString copy so checking a candidate
+                // end tag does not allocate a QVector, QString, or prepend a
+                // reconstructed substring to the live input stream.
+                TokenizerString probe(m_source);
                 for (unsigned n = 0; n <= tagLength; ++n) {
-                    tmpChar = m_source->toLower();
-                    if (n < m_lastStartTag.size() && tmpChar != m_lastStartTag[n]) {
+                    tmpChar = probe->toLower();
+                    if (n < tagLength && tmpChar != m_lastStartTag[n]) {
                         match = false;
                     }
-                    tmpString.append(tmpChar);
-                    m_source.advance();
+                    probe.advance();
                 }
-                m_source.prepend(TokenizerString(QString(tmpString.data(), tmpString.size())));
                 if (!match || (!isWhitespace(tmpChar) && tmpChar != '>' && tmpChar != '/')) {
                     m_state = Data;
                     continue;
