@@ -2051,7 +2051,7 @@ bool CSSStyleSelector::checkSimpleSelector(DOM::CSSSelector *sel, DOM::ElementIm
             if (e->isHTMLElement() && e->id() == ID_INPUT) {
                 HTMLInputElementImpl *input = static_cast<HTMLInputElementImpl *>(e);
                 const HTMLInputElementImpl::typeEnum type = input->inputType();
-                if (type == HTMLInputElementImpl::TEXT || type == HTMLInputElementImpl::PASSWORD) {
+                if (input->isTextField()) {
                     return !input->placeholder().isEmpty() && input->value().isEmpty();
                 }
             } else if (e->isHTMLElement() && e->id() == ID_TEXTAREA) {
