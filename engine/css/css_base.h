@@ -124,6 +124,7 @@ public:
         PseudoHover,
         PseudoFocus,
         PseudoFocusWithin,
+        PseudoPlaceholderShown,
         PseudoActive,
         PseudoTarget,
         PseudoLang,
