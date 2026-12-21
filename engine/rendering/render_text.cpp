@@ -1377,7 +1377,19 @@ void RenderText::calcMinMaxWidth()
     // ### not 100% correct for first-line
     const Font *f = htmlFont(false);
     int wordSpacing = style()->wordSpacing();
+    const bool autoWrap = autoWrap;
+    const bool preserveLF = preserveLF;
     int len = str->l;
+
+    // Find the final non-whitespace character once. The old per-word suffix
+    // scan made min/max width calculation quadratic for text with many words.
+    int lastNonWhitespace = len - 1;
+    while (lastNonWhitespace >= 0 &&
+            (str->s[lastNonWhitespace] == '\n' ||
+             str->s[lastNonWhitespace].direction() == QChar::DirWS)) {
+        --lastNonWhitespace;
+    }
+
     bool isSpace = false;
     bool firstWord = true;
     bool firstLine = true;
@@ -1387,7 +1399,7 @@ void RenderText::calcMinMaxWidth()
 
         // If line-breaks survive to here they are preserved
         if (c == '\n') {
-            if (style()->preserveLF()) {
+            if (preserveLF) {
                 m_hasBreak = true;
                 isNewline = true;
                 isSpace = false;
@@ -1423,7 +1435,7 @@ void RenderText::calcMinMaxWidth()
             currMaxWidth += w;
 
             // Add in wordspacing to our maxwidth, but not if this is the last word.
-            if (wordSpacing && !containsOnlyWhitespace(i + wordlen, len - (i + wordlen))) {
+            if (wordSpacing && lastNonWhitespace >= i + wordlen) {
                 currMaxWidth += wordSpacing;
             }
 
@@ -1442,7 +1454,7 @@ void RenderText::calcMinMaxWidth()
         } else {
             // Nowrap can never be broken, so don't bother setting the
             // breakable character boolean. Pre can only be broken if we encounter a newline.
-            if (style()->autoWrap() || isNewline) {
+            if (autoWrap || isNewline) {
                 m_hasBreakableChar = true;
             }
 
@@ -1454,7 +1466,7 @@ void RenderText::calcMinMaxWidth()
             if (isNewline) { // Only set if isPre was true and we saw a newline.
                 if (firstLine) {
                     firstLine = false;
-                    if (!style()->autoWrap()) {
+                    if (!autoWrap) {
                         m_beginMinWidth = currMaxWidth;
                     }
                 }
@@ -1476,9 +1488,9 @@ void RenderText::calcMinMaxWidth()
         m_maxWidth = currMaxWidth;
     }
 
-    if (!style()->autoWrap()) {
+    if (!autoWrap) {
         m_minWidth = m_maxWidth;
-        if (style()->preserveLF()) {
+        if (preserveLF) {
             if (firstLine) {
                 m_beginMinWidth = m_maxWidth;
             }
