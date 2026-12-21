@@ -1394,6 +1394,16 @@ void HTMLInputElementImpl::parseType(const DOMString &t)
         newType = BUTTON;
     } else if (strcasecmp(t, "khtml_isindex") == 0) {
         newType = ISINDEX;
+    } else if (strcasecmp(t, "email") == 0) {
+        newType = EMAIL;
+    } else if (strcasecmp(t, "url") == 0) {
+        newType = URL;
+    } else if (strcasecmp(t, "search") == 0) {
+        newType = SEARCH;
+    } else if (strcasecmp(t, "tel") == 0) {
+        newType = TEL;
+    } else if (strcasecmp(t, "number") == 0) {
+        newType = NUMBER;
     } else {
         newType = TEXT;
     }
@@ -1433,6 +1443,11 @@ DOMString HTMLInputElementImpl::type() const
     case HIDDEN: return "hidden";
     case IMAGE: return "image";
     case BUTTON: return "button";
+    case EMAIL: return "email";
+    case URL: return "url";
+    case SEARCH: return "search";
+    case TEL: return "tel";
+    case NUMBER: return "number";
     default: return "";
     }
 }
@@ -1445,6 +1460,11 @@ QString HTMLInputElementImpl::state()
     case CHECKBOX:
     case RADIO:
         return QLatin1String(checked() ? "on" : "off");
+    case EMAIL:
+    case URL:
+    case SEARCH:
+    case TEL:
+    case NUMBER:
     case TEXT:
         if (autoComplete() && value() != getAttribute(ATTR_VALUE) && document()->view()) {
             document()->view()->addFormCompletionItem(name().string(), value().string());
@@ -1509,7 +1529,7 @@ void HTMLInputElementImpl::parseAttribute(AttributeImpl *attr)
     case ATTR_VALUE:
         if (m_value.isNull()) {// We only need to setChanged if the form is looking
             setChanged();      // at the default value right now.
-            if (m_type == TEXT && m_render) {
+            if (isTextField() && m_render) {
                 m_render->updateFromElement();
             }
         }
@@ -1604,7 +1624,7 @@ void HTMLInputElementImpl::attach()
     if (!m_inited) {
         // FIXME: This needs to be dynamic, doesn't it, since someone could set this
         // after attachment?
-        if ((uint) m_type <= ISINDEX && !m_value.isEmpty()) {
+        if (isTextField() && !m_value.isEmpty()) {
             const QString value = m_value.string();
             // remove newline stuff..
             QString nvalue;
@@ -1646,7 +1666,12 @@ void HTMLInputElementImpl::attach()
         switch (m_type) {
         case TEXT:
         case PASSWORD:
-        case ISINDEX:      m_render = new(document()->renderArena()) RenderLineEdit(this);   break;
+        case ISINDEX:
+        case EMAIL:
+        case URL:
+        case SEARCH:
+        case TEL:
+        case NUMBER:       m_render = new(document()->renderArena()) RenderLineEdit(this);   break;
         case CHECKBOX:  m_render = new(document()->renderArena()) RenderCheckBox(this); break;
         case RADIO:        m_render = new(document()->renderArena()) RenderRadioButton(this); break;
         case SUBMIT:      m_render = new(document()->renderArena()) RenderSubmitButton(this); break;
@@ -2077,7 +2102,7 @@ void HTMLInputElementImpl::activate()
 
 bool HTMLInputElementImpl::isEditable()
 {
-    return ((m_type == TEXT) || (m_type == PASSWORD) || (m_type == ISINDEX) || (m_type == FILE));
+    return isTextField() || m_type == ISINDEX || m_type == FILE;
 }
 
 long HTMLInputElementImpl::selectionStart()
