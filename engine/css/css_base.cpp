@@ -300,6 +300,11 @@ void CSSSelector::extractPseudoType() const
                 _pseudoType = PseudoOnlyOfType;
             }
             break;
+        case 'p':
+            if (value == "placeholder-shown") {
+                _pseudoType = PseudoPlaceholderShown;
+            }
+            break;
         case 'r':
             if (value == "root") {
                 _pseudoType = PseudoRoot;
