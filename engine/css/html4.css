@@ -387,6 +387,11 @@ input[type="hidden"] {
 	display: none;
 }
 
+/* HTML's hidden state applies to any element, not only form controls. */
+[hidden] {
+	display: none;
+}
+
 input[type="radio"], input[type="checkbox"] {
         margin: 0 0.5ex;
         background-color: window;
@@ -395,7 +400,9 @@ input[type="radio"], input[type="checkbox"] {
         cursor: default;
 }
 
-input[type="text"], input[type="password"] {
+input[type="text"], input[type="password"],
+input[type="email"], input[type="url"], input[type="search"],
+input[type="tel"], input[type="number"] {
         background-color: window;
         color: windowtext;
 	cursor: text;
