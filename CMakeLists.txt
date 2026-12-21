@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 set(KF_VERSION "5.117.0") # handled by release scripts
 set(KF_DEP_VERSION "5.116.0") # handled by release scripts
-project(KHtml VERSION ${KF_VERSION})
+project(Iguana VERSION ${KF_VERSION})
 
 include(FeatureSummary)
 find_package(ECM 5.116.0  NO_MODULE)
