@@ -1877,6 +1877,19 @@ bool CSSStyleSelector::checkSimpleSelector(DOM::CSSSelector *sel, DOM::ElementIm
                 return true;
             }
             break;
+        case CSSSelector::PseudoAnyLink:
+            if (e == element) {
+                if (pseudoState == PseudoUnknown) {
+                    pseudoState = checkPseudoState(encodedurl, e);
+                }
+                if (pseudoState == PseudoLink || pseudoState == PseudoVisited) {
+                    return true;
+                }
+            } else {
+                const PseudoState state = checkPseudoState(encodedurl, e);
+                return state == PseudoLink || state == PseudoVisited;
+            }
+            break;
         case CSSSelector::PseudoLink:
             if (e == element) {
                 // cache pseudoState
