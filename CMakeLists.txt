@@ -15,7 +15,6 @@ include(GenerateExportHeader)
 include(CMakePackageConfigHelpers)
 include(ECMSetupVersion)
 include(ECMGenerateHeaders)
-include(ECMQtDeclareLoggingCategory)
 
 
 set(REQUIRED_QT_VERSION 5.15.2)

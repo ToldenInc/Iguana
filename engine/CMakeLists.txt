@@ -553,14 +553,10 @@ set(khtml_LIB_SRCS
 
 qt_add_dbus_interface(khtml_LIB_SRCS ${KCookieServer_DBUS_INTERFACE} kcookiejar_interface)
 
-ecm_qt_declare_logging_category(khtml_LIB_SRCS
-    HEADER khtml_debug.h
-    IDENTIFIER KHTML_LOG
-    CATEGORY_NAME kf.khtml
-    OLD_CATEGORY_NAMES kf5.khtml
-    DESCRIPTION "khtml (lib)"
-    EXPORT KHTML
-)
+# Keep the engine logging category independent of KDE Extra CMake Modules.
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/khtml_debug.h"
+    "#pragma once\n#include <QLoggingCategory>\nQ_DECLARE_LOGGING_CATEGORY(KHTML_LOG)\n")
+list(APPEND khtml_LIB_SRCS khtml_debug.cpp)
 
 ki18n_wrap_ui(khtml_LIB_SRCS
    kjserrordlgbase.ui
