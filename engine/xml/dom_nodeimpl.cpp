@@ -1323,8 +1323,11 @@ unsigned NodeImpl::compareDocumentPosition(const DOM::NodeImpl *other)
 
     // Now find our common container.
     const NodeImpl *common = nullptr;
-    int   diffPos = -1;
-    for (int pos = 0; pos < thisPath.size() && pos < otherPath.size(); ++pos) {
+    int diffPos = -1;
+    const int thisPathSize = thisPath.size();
+    const int otherPathSize = otherPath.size();
+    const int commonPathSize = qMin(thisPathSize, otherPathSize);
+    for (int pos = 0; pos < commonPathSize; ++pos) {
         if (thisPath[pos] == otherPath[pos]) {
             common = thisPath[pos];
         } else {
