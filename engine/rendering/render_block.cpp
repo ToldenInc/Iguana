@@ -1599,7 +1599,7 @@ void RenderBlock::layoutFlexRow()
         }
 
         RenderBox *item = static_cast<RenderBox *>(child);
-        int itemWidth = item->maxWidth();
+        int itemWidth = item->style()->width().isAuto() ? item->maxWidth() : item->width();
         if (itemWidth <= 0) {
             itemWidth = item->width();
         }
@@ -1612,7 +1612,7 @@ void RenderBlock::layoutFlexRow()
         rowHeight = qMax(rowHeight, item->height() + item->marginTop() + item->marginBottom());
     }
 
-    m_height = qMax(m_height, contentTop + rowHeight + borderBottom() + paddingBottom());
+    m_height = contentTop + rowHeight + borderBottom() + paddingBottom();
     m_overflowHeight = qMax(m_overflowHeight, m_height);
 }
 
