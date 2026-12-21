@@ -736,10 +736,12 @@ void ProspectiveTokenizer::processAttribute()
         if (attribute == localNamePart(ATTR_HREF) && m_urlToLoad.isEmpty()) {
             m_urlToLoad = DOMString(m_attributeValue.data(), m_attributeValue.size()).trimSpaces();
         } else if (attribute == localNamePart(ATTR_REL)) {
-            DOMStringImpl *lowerAttribute = DOMStringImpl(DOMStringImpl::ShallowCopy, m_attributeValue.data(), m_attributeValue.size()).lower();
-            QString val = lowerAttribute->string();
-            delete lowerAttribute;
-            m_linkIsStyleSheet = val.contains("stylesheet") && !val.contains("alternate") && !val.contains("icon");
+            // The tokenizer owns the attribute buffer for this call. View it directly
+            // instead of allocating a lower-cased DOMStringImpl and a second QString.
+            const QString val = QString::fromRawData(m_attributeValue.constData(), m_attributeValue.size());
+            m_linkIsStyleSheet = val.contains(QLatin1String("stylesheet"), Qt::CaseInsensitive)
+                && !val.contains(QLatin1String("alternate"), Qt::CaseInsensitive)
+                && !val.contains(QLatin1String("icon"), Qt::CaseInsensitive);
         }
     }
     default:
