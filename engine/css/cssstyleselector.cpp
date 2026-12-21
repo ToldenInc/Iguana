@@ -33,6 +33,7 @@
 #include "rendering/render_object.h"
 #include "html/html_documentimpl.h"
 #include "html/html_elementimpl.h"
+#include "html/html_formimpl.h"
 #include "xml/dom_elementimpl.h"
 #include "xml/dom_restyler.h"
 #include "dom/css_rule.h"
@@ -2042,6 +2043,20 @@ bool CSSStyleSelector::checkSimpleSelector(DOM::CSSSelector *sel, DOM::ElementIm
                 QString selStr = sel->string_arg.string();
 //                qCDebug(KHTML_LOG) << ":contains(\"" << selStr << "\")" << " on \"" << s << "\"";
                 return s.string().contains(selStr);
+            }
+            break;
+        }
+        case CSSSelector::PseudoPlaceholderShown: {
+            addDependency(OtherStateDependency, e);
+            if (e->isHTMLElement() && e->id() == ID_INPUT) {
+                HTMLInputElementImpl *input = static_cast<HTMLInputElementImpl *>(e);
+                const HTMLInputElementImpl::typeEnum type = input->inputType();
+                if (type == HTMLInputElementImpl::TEXT || type == HTMLInputElementImpl::PASSWORD) {
+                    return !input->placeholder().isEmpty() && input->value().isEmpty();
+                }
+            } else if (e->isHTMLElement() && e->id() == ID_TEXTAREA) {
+                HTMLTextAreaElementImpl *textarea = static_cast<HTMLTextAreaElementImpl *>(e);
+                return !textarea->placeholder().isEmpty() && textarea->value().isEmpty();
             }
             break;
         }
