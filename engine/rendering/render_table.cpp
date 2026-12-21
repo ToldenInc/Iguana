@@ -1066,7 +1066,8 @@ void RenderTable::dump(QTextStream &stream, const QString &ind) const
     }
 
     stream << " [cspans:";
-    for (int i = 0; i < columns.size(); i++) {
+    const int columnCount = columns.size();
+    for (int i = 0; i < columnCount; i++) {
         stream << " " << columns[i].span;
     }
     stream << "]";
@@ -2197,9 +2198,11 @@ void RenderTableSection::dump(QTextStream &stream, const QString &ind) const
 {
     RenderContainer::dump(stream, ind);
 
-    stream << " grid=(" << grid.size() << "," << table()->numEffCols() << ")";
-    for (int r = 0; r < grid.size(); r++) {
-        for (int c = 0; c < table()->numEffCols(); c++) {
+    const int rowCount = grid.size();
+    const int effectiveColumnCount = table()->numEffCols();
+    stream << " grid=(" << rowCount << "," << effectiveColumnCount << ")";
+    for (int r = 0; r < rowCount; r++) {
+        for (int c = 0; c < effectiveColumnCount; c++) {
             if (cellAt(r,  c) && cellAt(r, c) != (RenderTableCell *) - 1)
                 stream << " (" << cellAt(r, c)->row() << "," << cellAt(r, c)->col() << ","
                        << cellAt(r, c)->rowSpan() << "," << cellAt(r, c)->colSpan() << ") ";
