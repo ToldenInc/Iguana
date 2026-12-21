@@ -331,7 +331,8 @@ QByteArray HTMLFormElementImpl::formData(bool &ok)
         ordered = gatherInTreeOrder(document()->documentElement(), formElementsSet);
     }
 
-    for (unsigned i = 0; i < ordered.size(); ++i) {
+    const unsigned orderedSize = ordered.size();
+    for (unsigned i = 0; i < orderedSize; ++i) {
         HTMLGenericFormElementImpl *const current = ordered[i];
         khtml::encodingList lst;
 
@@ -2420,7 +2421,8 @@ void HTMLSelectElementImpl::setValue(DOMStringImpl *value)
     // find the option with value() matching the given parameter
     // and make it the current selection.
     const QVector<HTMLGenericFormElementImpl *> items = listItems();
-    for (int i = 0; i < items.size(); i++)
+    const int itemsSize = items.size();
+    for (int i = 0; i < itemsSize; ++i)
         if (items[i]->id() == ID_OPTION && static_cast<HTMLOptionElementImpl *>(items[i])->value() == value) {
             static_cast<HTMLOptionElementImpl *>(items[i])->setSelected(true);
             return;
