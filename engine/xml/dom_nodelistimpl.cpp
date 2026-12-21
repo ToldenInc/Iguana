@@ -332,12 +332,13 @@ bool ClassNodeListImpl::nodeMatches(NodeImpl *testNode, bool &doRecurse) const
         return false;
     }
 
-    if (!m_classNames.size()) {
+    const size_t classNamesSize = m_classNames.size();
+    if (!classNamesSize) {
         return false;
     }
 
-    const ClassNames  &classes = static_cast<ElementImpl *>(testNode)->classNames();
-    for (size_t i = 0; i < m_classNames.size(); ++i) {
+    const ClassNames &classes = static_cast<ElementImpl *>(testNode)->classNames();
+    for (size_t i = 0; i < classNamesSize; ++i) {
         if (!classes.contains(m_classNames[i])) {
             return false;
         }
@@ -392,7 +393,8 @@ void StaticNodeListImpl::normalizeUpto(NormalizationKind kind)
     // Now get rid of dupes.
     DOM::NodeImpl *last = nullptr;
     unsigned out = 0;
-    for (unsigned in = 0; in < m_kids.size(); ++in) {
+    const unsigned kidsSize = m_kids.size();
+    for (unsigned in = 0; in < kidsSize; ++in) {
         DOM::NodeImpl *cur = m_kids[in].get();
         if (cur != last) {
             m_kids[out] = cur;
