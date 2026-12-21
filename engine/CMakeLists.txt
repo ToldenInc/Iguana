@@ -730,16 +730,8 @@ create_js_binding(html/HTMLVideoElement.idl)
 
 ########### khtmlpart ###############
 
-option(IGUANA_BUILD_KDE_PARTS "Build legacy KParts host plugins" OFF)
-if(IGUANA_BUILD_KDE_PARTS)
-set(khtmlpart_PART_SRCS khtml_factory.cpp )
-
-
-add_library(khtmlpart MODULE ${khtmlpart_PART_SRCS})
-kcoreaddons_desktop_to_json(khtmlpart khtml.desktop)
-
-target_link_libraries(khtmlpart KF5::KHtml KF5::XmlGui KF5::TextWidgets KF5::Parts KF5::I18n)
-
+# Legacy KParts plugin targets are intentionally not part of Iguana.
+# Keep public header generation for the retained KHTML implementation.
 ecm_generate_headers(KHtml_HEADERS
   HEADER_NAMES
   KHTMLPart
@@ -748,31 +740,6 @@ ecm_generate_headers(KHtml_HEADERS
 
   REQUIRED_HEADERS KHtml_HEADERS
 )
-
-install(TARGETS khtmlpart  DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf5/parts)
-endif()
-
-if(IGUANA_BUILD_KDE_PARTS)
-########### next target ###############
-
-# Note that khtmlimage.cpp is part of libkhtml because it uses internal objects (render tree and loader)
-# Only the entry point is separated into khtmlimage_init.cpp
-add_library(khtmlimagepart MODULE khtmlimage_init.cpp)
-
-kcoreaddons_desktop_to_json(khtmlimagepart khtmlimage.desktop)
-
-target_link_libraries(khtmlimagepart KF5::KHtml KF5::WidgetsAddons KF5::XmlGui KF5::TextWidgets KF5::Parts KF5::I18n)
-
-install(TARGETS khtmlimagepart  DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf5/parts)
-
-########### next target ###############
-
-add_library(khtmladaptorpart MODULE khtmladaptorpart.cpp)
-
-target_link_libraries(khtmladaptorpart KF5::Parts KF5::JS KF5::I18n KF5::XmlGui)
-
-install(TARGETS khtmladaptorpart DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf5/parts)
-endif() # IGUANA_BUILD_KDE_PARTS
 
 ########### install files ###############
 

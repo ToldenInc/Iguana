@@ -123,7 +123,7 @@ endif()
 
 
 set(KHTML_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/engine)
-set(KHTML_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/src)
+set(KHTML_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/engine)
 
 add_definitions(-DTRANSLATION_DOMAIN=\"khtml5\")
 ki18n_install(po)
