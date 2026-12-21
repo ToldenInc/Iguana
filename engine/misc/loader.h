@@ -38,6 +38,7 @@
 #include <QSet>
 #include <QDateTime>
 #include <QLinkedList>
+#include <QList>
 #include <QUrl>
 
 #include <kio/global.h>
@@ -643,6 +644,12 @@ protected Q_SLOTS:
 
 protected:
     void scheduleRequest(Request *req);
+    void schedulePendingRequests();
+
+    // Keep network activity bounded; excess resources remain queued and are
+    // started as active transfers complete.
+    enum { MaxConcurrentRequests = 8 };
+    QList<Request *> m_pendingRequests;
     QHash<KIO::Job *, Request *> m_requestsLoading;
     QStringList m_supportedImageTypes;
 };
