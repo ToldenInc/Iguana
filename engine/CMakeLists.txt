@@ -570,6 +570,9 @@ qt_add_resources( khtml_LIB_SRCS khtml.qrc )
 add_library(KF5KHtml ${khtml_LIB_SRCS})
 add_library(KF5::KHtml ALIAS KF5KHtml)
 
+# Form-password storage is delegated to the embedding browser, not KDE Wallet.
+target_compile_definitions(KF5KHtml PRIVATE KHTML_NO_WALLET)
+
 generate_export_header(KF5KHtml BASE_NAME KHtml)
 
 target_include_directories(KF5KHtml INTERFACE "$<INSTALL_INTERFACE:${KDE_INSTALL_INCLUDEDIR_KF5}/KHtml>")
@@ -593,7 +596,6 @@ target_link_libraries(KF5KHtml
     KF5::SonnetCore
     KF5::WidgetsAddons
     KF5::WindowSystem
-    KF5::Wallet
     KF5::IconThemes
     KF5::Notifications
     KF5::Bookmarks
