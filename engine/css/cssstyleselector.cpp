@@ -727,7 +727,8 @@ RenderStyle *CSSStyleSelector::styleForElement(ElementImpl *e, RenderStyle *fall
     // now go over selectors that we prepared for check
     // selectors yet in random order, so we store only matched selector indexes to sort after
     unsigned amountOfMatchedSelectors = 0;
-    for (int k = 0; k < selectorsForCheck.size(); ++k) {
+    const int selectorsToCheckCount = selectorsForCheck.size();
+    for (int k = 0; k < selectorsToCheckCount; ++k) {
         unsigned i = selectorsForCheck[k];
         quint16 tag = selectors[i]->tagLocalName.id();
         if (cssTagId == tag || tag == anyLocalName) {
@@ -782,7 +783,8 @@ RenderStyle *CSSStyleSelector::styleForElement(ElementImpl *e, RenderStyle *fall
         fontDirty = false;
 
         if (propsToApply.size()) {
-            for (unsigned int i = 0; i < propsToApply.size(); ++i) {
+            const unsigned int propertyCount = propsToApply.size();
+            for (unsigned int i = 0; i < propertyCount; ++i) {
                 if (fontDirty && propsToApply[i]->priority >= (1 << 30)) {
                     // we are past the font properties, time to update to the
                     // correct font
@@ -811,7 +813,8 @@ RenderStyle *CSSStyleSelector::styleForElement(ElementImpl *e, RenderStyle *fall
         if (pseudoProps.size()) {
             fontDirty = false;
             //qDebug("%d applying %d pseudo props", e->cssTagId(), pseudoProps->count() );
-            for (unsigned int i = 0; i < pseudoProps.size(); ++i) {
+            const unsigned int pseudoPropertyCount = pseudoProps.size();
+            for (unsigned int i = 0; i < pseudoPropertyCount; ++i) {
                 if (fontDirty && pseudoProps[i]->priority >= (1 << 30)) {
                     // we are past the font properties, time to update to the
                     // correct font
@@ -892,7 +895,8 @@ void CSSStyleSelector::prepareToMatchElement(DOM::ElementImpl *e, bool withDeps)
 
         if (current->hasClass()) {
             const ClassNames &classNames = current->classNames();
-            for (unsigned i = 0; i < classNames.size(); ++i) {
+            const unsigned classCount = classNames.size();
+            for (unsigned i = 0; i < classCount; ++i) {
                 classCache.add((quintptr)classNames[i].impl());
             }
         }
@@ -1481,7 +1485,8 @@ bool CSSStyleSelector::isMatchedByAnySelector(DOM::ElementImpl *e, const QList<D
     quint16 elementTagId = localNamePart(e->id());
 
     // ### this may introduce extraneous restyling dependencies
-    for (int i = 0; i < sels.size(); ++i) {
+    const int selectorCount = sels.size();
+    for (int i = 0; i < selectorCount; ++i) {
         DOM::CSSSelector *sel = sels[i];
         quint16 tag = sel->tagLocalName.id();
         if (elementTagId == tag || tag == anyLocalName) {
@@ -2255,7 +2260,8 @@ void CSSStyleSelector::buildLists()
     std::sort(propertyList.begin(), propertyList.end());
     properties_size = propertyList.count();
     propertiesBuffer = new CSSOrderedProperty[properties_size];
-    for (int i = 0; i < propertyList.size(); ++i) {
+    const int propertyCount = propertyList.size();
+    for (int i = 0; i < propertyCount; ++i) {
         propertiesBuffer[i] = propertyList[i];
     }
 
@@ -2320,7 +2326,8 @@ void CSSStyleSelectorList::append(CSSStyleSheetImpl *sheet,
         if (item->isStyleRule()) {
             CSSStyleRuleImpl *r = static_cast<CSSStyleRuleImpl *>(item);
             QList<CSSSelector *> *s = r->selector();
-            for (int j = 0; j < s->count(); j++) {
+            const int selectorCount = s->count();
+            for (int j = 0; j < selectorCount; j++) {
                 CSSOrderedRule *rule = new CSSOrderedRule(r, s->at(j), count());
                 QList<CSSOrderedRule *>::append(rule);
                 //qCDebug(KHTML_LOG) << "appending StyleRule!";
@@ -2346,7 +2353,8 @@ void CSSStyleSelectorList::append(CSSStyleSheetImpl *sheet,
                 // Traverse child elements of the @import rule. Since
                 // many elements are not allowed as child we do not use
                 // a recursive call to append() here
-                for (unsigned j = 0; j < rules->length(); j++) {
+                const unsigned ruleCount = rules->length();
+                for (unsigned j = 0; j < ruleCount; j++) {
                     //qCDebug(KHTML_LOG) << "*** Rule #" << j;
 
                     CSSRuleImpl *childItem = rules->item(j);
