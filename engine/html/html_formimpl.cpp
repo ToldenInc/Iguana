@@ -2377,7 +2377,8 @@ void HTMLSelectElementImpl::remove(long index)
     //anyway if the item was selected, since we may want to set
     //a different one
     bool fastRemoveLast = false;
-    if ((listIndex == items.size() - 1) && !m_recalcListItems &&
+    const int itemsSize = items.size();
+    if ((listIndex == itemsSize - 1) && !m_recalcListItems &&
             (m_multiple || !static_cast<HTMLOptionElementImpl *>(items[listIndex])->selectedBit())) {
         fastRemoveLast = true;
     }
