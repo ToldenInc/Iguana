@@ -2,13 +2,13 @@
 
 Iguana is an independent browser-engine project built from the existing KHTML
 source tree. The DOM, HTML tokenizer/parser, CSS implementation, render tree,
-image pipeline, SVG implementation, and KJS integration remain in `src/`.
+image pipeline, SVG implementation, and KJS integration remain in `engine/`.
 Iguana does not use Chromium, Blink, or WebKit as a rendering backend.
 
 ## Current foundation
 
 This repository is a fork of KDE KHTML. The engine implementation is the
-existing KHTML code under `src/`; it is not the small replacement DOM/parser
+existing KHTML code under `engine/`; it is not the small replacement DOM/parser
 that was briefly added under `engine/`. That parallel scaffold has been
 removed.
 
@@ -35,13 +35,13 @@ dependency from the core library.
 
 ## Source layout
 
-- `src/dom/`, `src/xml/`: DOM and XML document model
-- `src/html/`: HTML elements, tokenizer, parser, and media elements
-- `src/css/`: CSS parsing and style resolution
-- `src/rendering/`: layout and render tree
-- `src/svg/`: SVG implementation
-- `src/ecma/`, `src/xpath/`: KJS bindings and XPath
-- `src/platform/`, `src/imload/`: platform graphics and image loading
+- `engine/dom/`, `engine/xml/`: DOM and XML document model
+- `engine/html/`: HTML elements, tokenizer, parser, and media elements
+- `engine/css/`: CSS parsing and style resolution
+- `engine/rendering/`: layout and render tree
+- `engine/svg/`: SVG implementation
+- `engine/ecma/`, `engine/xpath/`: KJS bindings and XPath
+- `engine/platform/`, `engine/imload/`: platform graphics and image loading
 
 ## Direction
 
