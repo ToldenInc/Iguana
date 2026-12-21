@@ -1260,13 +1260,32 @@ Loader::Loader() : QObject()
 Loader::~Loader()
 {
     qDeleteAll(m_requestsLoading);
+    qDeleteAll(m_pendingRequests);
 }
 
 void Loader::load(DocLoader *dl, CachedObject *object, bool incremental, int priority)
 {
     Request *req = new Request(dl, object, incremental, priority);
-    scheduleRequest(req);
-    emit requestStarted(req->m_docLoader, req->object);
+    m_pendingRequests.append(req);
+    schedulePendingRequests();
+}
+
+void Loader::schedulePendingRequests()
+{
+    while (!m_pendingRequests.isEmpty() &&
+            m_requestsLoading.size() < MaxConcurrentRequests) {
+        // Lower numeric priorities are more urgent in KIO as well.
+        int bestIndex = 0;
+        for (int i = 1; i < m_pendingRequests.size(); ++i) {
+            if (m_pendingRequests.at(i)->priority < m_pendingRequests.at(bestIndex)->priority) {
+                bestIndex = i;
+            }
+        }
+
+        Request *req = m_pendingRequests.takeAt(bestIndex);
+        scheduleRequest(req);
+        emit requestStarted(req->m_docLoader, req->object);
+    }
 }
 
 void Loader::scheduleRequest(Request *req)
@@ -1392,6 +1411,7 @@ void Loader::slotFinished(KJob *job)
 #endif
 
     delete r;
+    schedulePendingRequests();
 }
 
 void Loader::slotData(KIO::Job *job, const QByteArray &data)
@@ -1420,12 +1440,25 @@ int Loader::numRequests(DocLoader *dl) const
         if (req->m_docLoader == dl) {
             res++;
         }
+    foreach (Request *req, m_pendingRequests)
+        if (req->m_docLoader == dl) {
+            res++;
+        }
 
     return res;
 }
 
 void Loader::cancelRequests(DocLoader *dl)
 {
+    for (int i = m_pendingRequests.size() - 1; i >= 0; --i) {
+        Request *req = m_pendingRequests.at(i);
+        if (req->m_docLoader == dl) {
+            Cache::removeCacheEntry(req->object);
+            m_pendingRequests.removeAt(i);
+            delete req;
+        }
+    }
+
     QMutableHashIterator<KIO::Job *, Request *> lIt(m_requestsLoading);
     while (lIt.hasNext()) {
         lIt.next();
@@ -1438,6 +1471,8 @@ void Loader::cancelRequests(DocLoader *dl)
             job->kill();
         }
     }
+
+    schedulePendingRequests();
 }
 
 KIO::Job *Loader::jobForRequest(const DOM::DOMString &url) const
