@@ -2100,9 +2100,11 @@ void RenderTableSection::paint(PaintInfo &pI, int tx, int ty)
 int RenderTableSection::numColumns() const
 {
     int result = 0;
+    const int rowCount = numRows();
+    const int effectiveColumnCount = table()->numEffCols();
 
-    for (int r = 0; r < numRows(); ++r) {
-        for (int c = result; c < table()->numEffCols(); ++c) {
+    for (int r = 0; r < rowCount; ++r) {
+        for (int c = result; c < effectiveColumnCount; ++c) {
             if (cellAt(r, c)) {
                 result = c;
             }
