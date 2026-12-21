@@ -730,6 +730,8 @@ create_js_binding(html/HTMLVideoElement.idl)
 
 ########### khtmlpart ###############
 
+option(IGUANA_BUILD_KDE_PARTS "Build legacy KParts host plugins" OFF)
+if(IGUANA_BUILD_KDE_PARTS)
 set(khtmlpart_PART_SRCS khtml_factory.cpp )
 
 
