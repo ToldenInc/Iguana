@@ -204,6 +204,8 @@ void CSSSelector::extractPseudoType() const
         case 'a':
             if (value == "active") {
                 _pseudoType = PseudoActive;
+            } else if (value == "any-link") {
+                _pseudoType = PseudoAnyLink;
             } else if (value == "after") {
                 _pseudoType = PseudoAfter;
                 element = compat = true;
