@@ -1937,6 +1937,19 @@ bool CSSStyleSelector::checkSimpleSelector(DOM::CSSSelector *sel, DOM::ElementIm
                 }
             }
             break;
+        case CSSSelector::PseudoFocusWithin: {
+            // :focus-within matches the element containing the document's
+            // focused node, including the focused element itself.
+            addDependency(OtherStateDependency, e);
+            NodeImpl *focusedNode = e->document()->focusNode();
+            while (focusedNode) {
+                if (focusedNode == e) {
+                    return true;
+                }
+                focusedNode = focusedNode->parentNode();
+            }
+            break;
+        }
         case CSSSelector::PseudoFocus:
             if (e != element && e->isFocusable()) {
                 // *:focus is a default style, no need to track it.
