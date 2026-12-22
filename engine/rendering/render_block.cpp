@@ -1667,7 +1667,8 @@ void RenderBlock::layoutFlexRow()
         deficit -= distributed;
     }
 
-    int x = contentLeft;
+    const bool rightToLeft = style()->direction() == RTL;
+    int x = rightToLeft ? contentLeft + availableWidth : contentLeft;
     int rowHeight = 0;
     for (int i = 0; i < items.size(); ++i) {
         RenderBox *item = items[i];
@@ -1675,8 +1676,14 @@ void RenderBlock::layoutFlexRow()
         item->setChildNeedsLayout(true);
         item->layoutIfNeeded();
 
-        item->setPos(x + item->marginLeft(), contentTop + item->marginTop());
-        x += item->width() + item->marginLeft() + item->marginRight();
+        if (rightToLeft) {
+            x -= item->marginRight() + item->width();
+            item->setPos(x, contentTop + item->marginTop());
+            x -= item->marginLeft();
+        } else {
+            item->setPos(x + item->marginLeft(), contentTop + item->marginTop());
+            x += item->width() + item->marginLeft() + item->marginRight();
+        }
         rowHeight = qMax(rowHeight, item->height() + item->marginTop() + item->marginBottom());
     }
 
