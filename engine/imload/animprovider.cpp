@@ -55,6 +55,12 @@ AnimProvider::~AnimProvider()
 void AnimProvider::setShowAnimations(KHTMLSettings::KAnimationAdvice newAdvice)
 {
     animationAdvice = newAdvice;
+    if (newAdvice == KHTMLSettings::KAnimationDisabled) {
+        // Cancel any queued frame notification immediately instead of waking
+        // the shared animation timer for an animation that is now disabled.
+        ImageManager::animTimer()->destroyed(this);
+        shouldSwitchFrame = false;
+    }
 }
 
 }
