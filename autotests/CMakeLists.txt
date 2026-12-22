@@ -40,3 +40,14 @@ ecm_add_test(kencodingdetectortest.cpp ${kencodingdetector_SRCS}
     NAME_PREFIX "khtml-"
     GUI
 )
+
+# SpiderMonkey execution and value-conversion regression tests.
+find_package(PkgConfig REQUIRED)
+pkg_search_module(MOZJS_TEST REQUIRED IMPORTED_TARGET mozjs-140 mozjs-128 mozjs-115)
+
+ecm_add_test(spidermonkeyruntimetest.cpp
+    ${KHTML_SOURCE_DIR}/ecma/spidermonkey_runtime.cpp
+    LINK_LIBRARIES Qt5::Test PkgConfig::MOZJS_TEST
+    TEST_NAME spidermonkeyruntimetest
+    NAME_PREFIX "iguana-"
+)
