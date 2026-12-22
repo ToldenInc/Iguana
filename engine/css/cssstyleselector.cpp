@@ -620,28 +620,6 @@ RenderStyle *CSSStyleSelector::locateSimilarStyle()
     return nullptr;
 }
 
-static inline void bubbleSort(CSSOrderedProperty **b, CSSOrderedProperty **e)
-{
-    while (b < e) {
-        bool swapped = false;
-        CSSOrderedProperty **y = e + 1;
-        CSSOrderedProperty **x = e;
-        CSSOrderedProperty **swappedPos = nullptr;
-        do {
-            if (!((**(--x)) < (**(--y)))) {
-                swapped = true;
-                swappedPos = x;
-                CSSOrderedProperty *tmp = *y;
-                *y = *x;
-                *x = tmp;
-            }
-        } while (x != b);
-        if (!swapped) {
-            break;
-        }
-        b = swappedPos + 1;
-    }
-}
 
 RenderStyle *CSSStyleSelector::styleForElement(ElementImpl *e, RenderStyle *fallbackParentStyle)
 {
@@ -773,11 +751,17 @@ RenderStyle *CSSStyleSelector::styleForElement(ElementImpl *e, RenderStyle *fall
 //     qDebug( "%d selectors, %d checked,  %d match,  %d properties ( of %d )",
 //      selectors_size, schecked, smatch, numPropsToApply, properties_size );
 
-    if (propsToApply.size()) {
-        bubbleSort(propsToApply.data(), propsToApply.data() + propsToApply.size() - 1);
+    if (propsToApply.size() > 1) {
+        std::sort(propsToApply.begin(), propsToApply.end(),
+                  [](const CSSOrderedProperty *a, const CSSOrderedProperty *b) {
+            return *a < *b;
+        });
     }
-    if (pseudoProps.size()) {
-        bubbleSort(pseudoProps.data(), pseudoProps.data() + pseudoProps.size() - 1);
+    if (pseudoProps.size() > 1) {
+        std::sort(pseudoProps.begin(), pseudoProps.end(),
+                  [](const CSSOrderedProperty *a, const CSSOrderedProperty *b) {
+            return *a < *b;
+        });
     }
 
     // we can't apply style rules without a view() and a part. This
