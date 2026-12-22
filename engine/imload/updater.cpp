@@ -42,6 +42,7 @@ Updater::Updater()
     timePortion = 0;
 
     updatePusher = new QTimer(this);
+    updatePusher->setSingleShot(true);
     connect(updatePusher, SIGNAL(timeout()),
             this,         SLOT(pushUpdates()));
 }
@@ -51,7 +52,9 @@ void Updater::haveUpdates(Image *frame)
     assert(frame);
     int schedulePortion = (timePortion + 1) % 10;
     frames[schedulePortion].append(frame);
-    if (!updatePusher->isActive()) {
+    // New updates always target the next 100ms slice. Bring forward a
+    // timer that was sleeping through later, empty slices.
+    if (!updatePusher->isActive() || updatePusher->interval() > 100) {
         updatePusher->start(100);
     }
 }
@@ -99,6 +102,16 @@ void Updater::pushUpdates()
 
     if (!updatesPending()) {
         updatePusher->stop();
+        return;
+    }
+
+    // Skip empty 100ms slices instead of waking for each one.
+    for (int distance = 1; distance <= 10; ++distance) {
+        const int slot = (timePortion + distance) % 10;
+        if (!frames[slot].isEmpty()) {
+            updatePusher->start(distance * 100);
+            return;
+        }
     }
 }
 
