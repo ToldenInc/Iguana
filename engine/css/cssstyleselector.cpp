@@ -2731,7 +2731,15 @@ void CSSStyleSelector::applyRule(int id, DOM::CSSValueImpl *value)
             break;
         }
         int id = primitiveValue->getIdent();
-        style->setDisplay(id == CSS_VAL_NONE ? NONE : EDisplay(id - CSS_VAL_INLINE));
+        if (id == CSS_VAL_NONE) {
+            style->setDisplay(NONE);
+        } else if (id == CSS_VAL_GRID) {
+            style->setDisplay(GRID);
+        } else if (id == CSS_VAL_INLINE_GRID) {
+            style->setDisplay(INLINE_GRID);
+        } else {
+            style->setDisplay(EDisplay(id - CSS_VAL_INLINE));
+        }
         break;
     }
 
