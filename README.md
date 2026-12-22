@@ -47,19 +47,19 @@ dependency from the core library.
 
 The target platform is Windows 10 and Windows 11. Work should preserve and
 modernize these existing KHTML subsystems rather than introducing parallel
-implementations. KDE-specific host integration is being isolated first; Qt
-and KJS replacement/decoupling will follow as separate, testable changes.
+implementations. KDE-specific host integration is being isolated, and the
+legacy KJS binding implementation has been removed in favor of SpiderMonkey.
 
 KHTML's original licensing notices and license files are retained.
 
 ## SpiderMonkey JavaScript backend
 
-The SpiderMonkey runtime is being introduced alongside the existing KHTML/KJS
-binding layer so that the DOM and generated Web bindings can be migrated
-incrementally without breaking the renderer.
+SpiderMonkey is the engine's JavaScript runtime. The legacy KJS binding source
+files and KF5JS build dependency have been removed. DOM, event, timer, and
+generated Web-platform bindings still need to be implemented against the
+SpiderMonkey JSAPI.
 
 SpiderMonkey is now a required build dependency. Install a development
 package exposing one of the supported pkg-config modules (`mozjs-140`,
-`mozjs-128`, or `mozjs-115`) before configuring Iguana. This option is currently opt-in: existing
-page scripts still use the legacy KJS interpreter until the DOM, event,
-timer, and generated interface bindings have been ported to SpiderMonkey.
+`mozjs-128`, or `mozjs-115`) before configuring Iguana. The SpiderMonkey runtime is linked into the KHTML target. Page-script execution
+and Web-platform bindings are not yet implemented on top of it.
