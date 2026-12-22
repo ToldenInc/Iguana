@@ -1606,7 +1606,12 @@ void RenderBlock::layoutFlexRow()
         itemWidth = qMax((int)item->minWidth(), itemWidth);
         itemWidth = qMin(itemWidth, qMax(0, contentRight - x));
 
-        item->setWidth(itemWidth);
+        // Apply the flex main size before laying out the item so descendants
+        // calculate line breaks against the assigned width, not stale block width.
+        item->setFlexWidth(itemWidth);
+        item->setChildNeedsLayout(true);
+        item->layoutIfNeeded();
+        itemWidth = item->width();
         item->setPos(x + item->marginLeft(), contentTop + item->marginTop());
         x += itemWidth + item->marginLeft() + item->marginRight();
         rowHeight = qMax(rowHeight, item->height() + item->marginTop() + item->marginBottom());
