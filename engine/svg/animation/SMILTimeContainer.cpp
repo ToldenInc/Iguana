@@ -299,7 +299,11 @@ void SMILTimeContainer::updateAnimations(SMILTime elapsed)
 
     startTimer(earliersFireTime, animationFrameDelay);
 
-    Document::updateDocumentsRendering();
+    // Avoid waking every document's rendering pipeline when no animation
+    // produced a value to apply (for example, stale or non-visual timing entries).
+    if (!animationsToApply.isEmpty()) {
+        Document::updateDocumentsRendering();
+    }
 }
 
 #endif
