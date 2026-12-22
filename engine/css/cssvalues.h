@@ -342,6 +342,9 @@ DOM::DOMString getValueName(unsigned short id) KHTML_NO_EXPORT;
 #define CSS_VAL_RL 332
 #define CSS_VAL_TB 333
 
-#define CSS_VAL_TOTAL 334
+#define CSS_VAL_GRID 334
+#define CSS_VAL_INLINE_GRID 335
+
+#define CSS_VAL_TOTAL 336
 #endif
 
