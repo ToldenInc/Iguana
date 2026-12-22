@@ -72,26 +72,9 @@ SpiderMonkeyRuntime::~SpiderMonkeyRuntime()
 
 bool SpiderMonkeyRuntime::evaluate(const QString &source, const QString &filename)
 {
-    if (!isValid()) {
-        return false;
-    }
-
-    const QByteArray utf8 = source.toUtf8();
-    JS::CompileOptions options(m_context);
-    const QByteArray fileName = filename.toUtf8();
-    options.setFileAndLine(filename.isEmpty() ? "<iguana>" : fileName.constData(), 1);
-
-    JS::SourceText<mozilla::Utf8Unit> text;
-    if (!text.init(m_context,
-                   reinterpret_cast<const mozilla::Utf8Unit *>(utf8.constData()),
-                   static_cast<size_t>(utf8.size()),
-                   JS::SourceOwnership::Borrowed)) {
-        return false;
-    }
-
-    JSAutoRealm realm(m_context, m_global);
-    JS::RootedValue result(m_context);
-    return JS::Evaluate(m_context, options, text, &result);
+    QString error;
+    evaluateToVariant(source, filename, &error);
+    return error.isEmpty();
 }
 
 QVariant SpiderMonkeyRuntime::evaluateToVariant(const QString &source,
