@@ -1594,36 +1594,81 @@ void RenderBlock::handleBottomOfBlock(int top, int bottom, MarginInfo &marginInf
 
 void RenderBlock::layoutFlexRow()
 {
-    // Initial flex formatting context: lay out blockified items on one horizontal
-    // line using their intrinsic preferred widths. Flex grow/shrink and wrapping
-    // are added by the subsequent flex sizing work.
     const int contentLeft = borderLeft() + paddingLeft();
     const int contentTop = borderTop() + paddingTop();
-    const int contentRight = m_width - borderRight() - paddingRight();
-    int x = contentLeft;
-    int rowHeight = 0;
+    const int availableWidth = qMax(0, (int)m_width - borderLeft() - borderRight() - paddingLeft() - paddingRight());
 
+    QList<RenderBox *> items;
+    QList<int> baseWidths;
+    QList<int> targetWidths;
+    int totalOuterWidth = 0;
+
+    // Collect in-flow flex items and their automatic flex bases. Floats and
+    // positioned descendants are out of flow and do not consume flex space.
     for (RenderObject *child = firstChild(); child; child = child->nextSibling()) {
         if (child->isFloatingOrPositioned() || !child->isBox()) {
             continue;
         }
 
         RenderBox *item = static_cast<RenderBox *>(child);
-        int itemWidth = item->style()->width().isAuto() ? item->maxWidth() : item->width();
-        if (itemWidth <= 0) {
-            itemWidth = item->width();
+        int baseWidth = item->style()->width().isAuto() ? item->maxWidth() : item->width();
+        if (baseWidth <= 0) {
+            baseWidth = item->width();
         }
-        itemWidth = qMax((int)item->minWidth(), itemWidth);
-        itemWidth = qMin(itemWidth, qMax(0, contentRight - x));
+        baseWidth = qMax((int)item->minWidth(), baseWidth);
+        baseWidth = qMax(0, baseWidth);
 
-        // Apply the flex main size before laying out the item so descendants
-        // calculate line breaks against the assigned width, not stale block width.
-        item->setFlexWidth(itemWidth);
+        items.append(item);
+        baseWidths.append(baseWidth);
+        targetWidths.append(baseWidth);
+        totalOuterWidth += baseWidth + item->marginLeft() + item->marginRight();
+    }
+
+    // The initial implementation uses the CSS default flex-shrink factor of
+    // one. Distribute negative free space proportionally to each item's base
+    // size, repeatedly freezing items at their intrinsic minimum width.
+    int deficit = totalOuterWidth - availableWidth;
+    while (deficit > 0) {
+        int shrinkWeight = 0;
+        for (int i = 0; i < items.size(); ++i) {
+            if (targetWidths[i] > qMax(0, (int)items[i]->minWidth())) {
+                shrinkWeight += baseWidths[i];
+            }
+        }
+        if (!shrinkWeight) {
+            break;
+        }
+
+        int distributed = 0;
+        for (int i = 0; i < items.size(); ++i) {
+            const int minimum = qMax(0, (int)items[i]->minWidth());
+            if (targetWidths[i] <= minimum) {
+                continue;
+            }
+            int reduction = (deficit * baseWidths[i]) / shrinkWeight;
+            if (!reduction) {
+                reduction = 1;
+            }
+            reduction = qMin(reduction, targetWidths[i] - minimum);
+            targetWidths[i] -= reduction;
+            distributed += reduction;
+        }
+        if (!distributed) {
+            break;
+        }
+        deficit -= distributed;
+    }
+
+    int x = contentLeft;
+    int rowHeight = 0;
+    for (int i = 0; i < items.size(); ++i) {
+        RenderBox *item = items[i];
+        item->setFlexWidth(targetWidths[i]);
         item->setChildNeedsLayout(true);
         item->layoutIfNeeded();
-        itemWidth = item->width();
+
         item->setPos(x + item->marginLeft(), contentTop + item->marginTop());
-        x += itemWidth + item->marginLeft() + item->marginRight();
+        x += item->width() + item->marginLeft() + item->marginRight();
         rowHeight = qMax(rowHeight, item->height() + item->marginTop() + item->marginBottom());
     }
 
