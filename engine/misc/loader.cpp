@@ -454,7 +454,7 @@ CachedImage::CachedImage(DocLoader *dl, const DOMString &url, KIO::CacheControl 
     bgColor = qRgba(0, 0, 0, 0);
     m_status = Unknown;
     setAccept(buildAcceptHeader());
-    i->setShowAnimations(m_showAnimations);
+    i->setShowAnimations(KHTMLSettings::KAnimationDisabled);
     m_loading = true;
 
     if (KHTMLGlobal::defaultHTMLSettings()->isAdFiltered(url.string())) {
