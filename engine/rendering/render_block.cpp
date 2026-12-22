@@ -128,6 +128,16 @@ void RenderBlock::setStyle(RenderStyle *_style)
         if (childrenInline()) {
             makeChildrenNonInline();
         }
+    } else {
+        // A child may have retained a flex-assigned width when this container
+        // changes back to ordinary block layout.
+        for (RenderObject *child = firstChild(); child; child = child->nextSibling()) {
+            if (child->isBox()) {
+                RenderBox *item = static_cast<RenderBox *>(child);
+                item->setFlexWidth(-1);
+                item->setChildNeedsLayout(true);
+            }
+        }
     }
 
     // ### we could save this call when the change only affected
