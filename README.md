@@ -58,9 +58,8 @@ The SpiderMonkey runtime is being introduced alongside the existing KHTML/KJS
 binding layer so that the DOM and generated Web bindings can be migrated
 incrementally without breaking the renderer.
 
-To compile the initial runtime scaffold, configure with
-`-DIGUANA_ENABLE_SPIDERMONKEY=ON` and install a SpiderMonkey development
+SpiderMonkey is now a required build dependency. Install a development
 package exposing one of the supported pkg-config modules (`mozjs-140`,
-`mozjs-128`, or `mozjs-115`). This option is currently opt-in: existing
+`mozjs-128`, or `mozjs-115`) before configuring Iguana. This option is currently opt-in: existing
 page scripts still use the legacy KJS interpreter until the DOM, event,
 timer, and generated interface bindings have been ported to SpiderMonkey.
