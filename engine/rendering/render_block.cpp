@@ -637,6 +637,14 @@ void RenderBlock::makePageBreakAvoidBlocks()
 
 void RenderBlock::removeChild(RenderObject *oldChild)
 {
+    // Flex-assigned dimensions belong to the old flex formatting context.
+    // Do not let them leak into a new parent after DOM/render-tree reparenting.
+    if (oldChild && oldChild->isBox()) {
+        RenderBox *oldBox = static_cast<RenderBox *>(oldChild);
+        oldBox->setFlexWidth(-1);
+        oldBox->setChildNeedsLayout(true);
+    }
+
     // If this child is a block, and if our previous and next siblings are
     // both anonymous blocks with inline content, then we can go ahead and
     // fold the inline content back together.
