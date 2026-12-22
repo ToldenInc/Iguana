@@ -1637,10 +1637,10 @@ void RenderBlock::layoutFlexRow()
     // size, repeatedly freezing items at their intrinsic minimum width.
     int deficit = totalOuterWidth - availableWidth;
     while (deficit > 0) {
-        int shrinkWeight = 0;
+        long long shrinkWeight = 0;
         for (int i = 0; i < items.size(); ++i) {
             if (targetWidths[i] > qMax(0, (int)items[i]->minWidth())) {
-                shrinkWeight += baseWidths[i];
+                shrinkWeight += (long long)baseWidths[i];
             }
         }
         if (!shrinkWeight) {
@@ -1652,7 +1652,7 @@ void RenderBlock::layoutFlexRow()
         // their minimum are frozen; any remaining deficit is redistributed
         // in the next pass among the items that can still shrink.
         int distributed = 0;
-        int cumulativeWeight = 0;
+        long long cumulativeWeight = 0;
         int previousShare = 0;
         for (int i = 0; i < items.size(); ++i) {
             const int minimum = qMax(0, (int)items[i]->minWidth());
@@ -1660,7 +1660,7 @@ void RenderBlock::layoutFlexRow()
                 continue;
             }
 
-            cumulativeWeight += baseWidths[i];
+            cumulativeWeight += (long long)baseWidths[i];
             const int cumulativeShare = (int)(((long long)deficit * cumulativeWeight) / shrinkWeight);
             int reduction = cumulativeShare - previousShare;
             previousShare = cumulativeShare;
@@ -1699,7 +1699,7 @@ void RenderBlock::layoutFlexRow()
         for (int i = 0; i < items.size(); ++i) {
             if (items[i]->style()->marginLeft().isAuto()) {
                 ++marginIndex;
-                const int next = (remainingSpace * marginIndex) / autoMarginCount;
+                const int next = (int)(((long long)remainingSpace * marginIndex) / autoMarginCount);
                 autoMarginLeft[i] = next - allocated;
                 allocated = next;
             }
