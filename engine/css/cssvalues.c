@@ -1100,6 +1100,11 @@ findValue (const char *str, unsigned int len)
       332
     };
 
+  static const struct css_value gridValue = {"grid", CSS_VAL_GRID};
+  static const struct css_value inlineGridValue = {"inline-grid", CSS_VAL_INLINE_GRID};
+  if (len == 4 && !strncmp(str, "grid", 4)) return &gridValue;
+  if (len == 11 && !strncmp(str, "inline-grid", 11)) return &inlineGridValue;
+
   if (len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH)
     {
       int key = hash_val (str, len);
@@ -1456,6 +1461,8 @@ static const char * const valueList[] = {
 "lr", 
 "rl", 
 "tb", 
+"grid", 
+"inline-grid", 
     nullptr
 };
 DOMString getValueName(unsigned short id)
