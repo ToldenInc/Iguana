@@ -281,62 +281,7 @@ ${CMAKE_CURRENT_BINARY_DIR}/JSHTMLVideoElement.cpp
 
 set_property(SOURCE ${EXCLUDE_SRCS_FILES} PROPERTY SKIP_AUTOMOC TRUE) # don't run automoc on this file
 
-set(kjs_html_STAT_SRCS
-  ecma/kjs_binding.cpp
-  ecma/kjs_dom.cpp
-  ecma/kjs_html.cpp
-  ecma/kjs_window.cpp
-  ecma/kjs_navigator.cpp
-  ecma/kjs_proxy.cpp
-  ecma/kjs_css.cpp
-  ecma/kjs_range.cpp
-  ecma/kjs_traversal.cpp
-  ecma/kjs_events.cpp
-  ecma/kjs_views.cpp
-#  ecma/kjs_debugwin.cpp
-  ecma/kjs_mozilla.cpp
-  ${CMAKE_CURRENT_BINARY_DIR}/JSTimeRanges.h
-  ${CMAKE_CURRENT_BINARY_DIR}/JSTimeRanges.cpp
-  ${CMAKE_CURRENT_BINARY_DIR}/JSMediaError.h
-  ${CMAKE_CURRENT_BINARY_DIR}/JSMediaError.cpp
-  ecma/JSHTMLElement.cpp
-  ${CMAKE_CURRENT_BINARY_DIR}/JSHTMLMediaElement.h
-  ${CMAKE_CURRENT_BINARY_DIR}/JSHTMLMediaElement.cpp
-  ${CMAKE_CURRENT_BINARY_DIR}/JSHTMLAudioElement.h
-  ${CMAKE_CURRENT_BINARY_DIR}/JSHTMLAudioElement.cpp
-  ${CMAKE_CURRENT_BINARY_DIR}/JSHTMLVideoElement.h
-  ${CMAKE_CURRENT_BINARY_DIR}/JSHTMLVideoElement.cpp
-  ecma/xmlhttprequest.cpp
-  ecma/xmlserializer.cpp
-  ecma/domparser.cpp
-  ecma/kjs_context2d.cpp
-  ecma/kjs_audio.cpp
-  ecma/kjs_xpath.cpp
-  ecma/kjs_scriptable.cpp
-  ecma/kjs_data.cpp
-  ecma/kjs_arraybuffer.cpp
-  ecma/kjs_arraybufferview.cpp
-  ecma/kjs_arraytyped.cpp
-  ecma/kjs_clientrect.cpp
-)
-
-# TODO: set(KJS_DEBUGGER) once we can depend on the ktexteditor interfaces
-if (KJS_DEBUGGER)
-  set (kjs_html_STAT_SRCS ${kjs_html_STAT_SRCS}
-  ecma/debugger/debugwindow.cpp
-  ecma/debugger/debugdocument.cpp
-  ecma/debugger/consoledock.cpp
-  ecma/debugger/breakpointsdock.cpp
-  ecma/debugger/callstackdock.cpp
-  ecma/debugger/localvariabledock.cpp
-  ecma/debugger/scriptsdock.cpp
-  ecma/debugger/value2string.cpp
-  ecma/debugger/errordlg.cpp
-  ecma/debugger/interpreter_ctx.cpp
-  )
-endif()
-
-#qt_add_resources( kjs_html_STAT_SRCS ecma/debugger/debugger.qrc )
+# JavaScript bindings are being rebuilt directly on SpiderMonkey.
 
 # khtml/rendering/Makefile.am: khtmlrender
 
@@ -511,15 +456,9 @@ add_subdirectory( kmultipart )
 
 add_definitions(-DENABLE_VIDEO)
 
-# SpiderMonkey is the required JavaScript runtime. The KJS binding
-# implementation is still present in this transitional revision and must be
-# ported before its sources and KF5JS dependency can be removed safely.
+# SpiderMonkey is the required JavaScript runtime.
 find_package(PkgConfig REQUIRED)
 pkg_search_module(MOZJS REQUIRED IMPORTED_TARGET mozjs-140 mozjs-128 mozjs-115)
-list(APPEND kjs_html_STAT_SRCS
-  ecma/spidermonkey_runtime.cpp
-  ecma/spidermonkey_runtime.h
-)
 
 ########### libkhtml ###############
 
@@ -591,7 +530,6 @@ target_link_libraries(KF5KHtml
   PUBLIC
     Qt5::Gui
     KF5::KIOCore
-    KF5::JS
     KF5::I18n
     KF5::Parts
     KF5::TextWidgets
@@ -611,10 +549,6 @@ if(NOT WIN32 AND NOT APPLE AND HAVE_X11)
   target_link_libraries(KF5KHtml PRIVATE ${X11_LIBRARIES} Qt5::X11Extras)
 endif()
 
-if (KJS_DEBUGGER)
-  target_link_libraries(KF5KHtml PRIVATE KF5::KTextEditor)
-endif()
-
 if(TARGET KF5::GlobalAccel)
   target_link_libraries(KF5KHtml PRIVATE KF5::GlobalAccel)
 endif()
@@ -624,35 +558,6 @@ set_target_properties(KF5KHtml PROPERTIES VERSION ${KHTML_VERSION}
                                           EXPORT_NAME KHtml
                      )
 
-
-macro(CREATE_LUT _in_FILE _out_FILE)
-
-   add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${_out_FILE}
-      COMMAND ${PERL_EXECUTABLE} ${KJS_CREATE_HASH_TABLE} ${CMAKE_CURRENT_SOURCE_DIR}/${_in_FILE} > ${CMAKE_CURRENT_BINARY_DIR}/${_out_FILE}
-      DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${_in_FILE}
-   )
-   macro_add_file_dependencies(${CMAKE_CURRENT_SOURCE_DIR}/${_in_FILE} ${CMAKE_CURRENT_BINARY_DIR}/${_out_FILE} )
-endmacro(CREATE_LUT)
-
-
-create_lut(ecma/kjs_dom.cpp kjs_dom.lut.h)
-create_lut(ecma/kjs_html.cpp kjs_html.lut.h)
-create_lut(ecma/kjs_window.cpp kjs_window.lut.h)
-create_lut(ecma/kjs_css.cpp kjs_css.lut.h)
-create_lut(ecma/kjs_events.cpp kjs_events.lut.h)
-create_lut(ecma/kjs_navigator.cpp kjs_navigator.lut.h)
-create_lut(ecma/kjs_mozilla.cpp kjs_mozilla.lut.h)
-create_lut(ecma/kjs_range.cpp kjs_range.lut.h)
-create_lut(ecma/kjs_traversal.cpp kjs_traversal.lut.h)
-create_lut(ecma/kjs_views.cpp kjs_views.lut.h)
-create_lut(ecma/xmlhttprequest.cpp xmlhttprequest.lut.h)
-create_lut(ecma/xmlserializer.cpp xmlserializer.lut.h)
-create_lut(ecma/domparser.cpp domparser.lut.h)
-create_lut(ecma/kjs_context2d.cpp kjs_context2d.lut.h)
-create_lut(ecma/kjs_xpath.cpp kjs_xpath.lut.h)
-create_lut(ecma/kjs_arraybuffer.cpp kjs_arraybuffer.lut.h)
-create_lut(ecma/kjs_arraybufferview.cpp kjs_arraybufferview.lut.h)
-create_lut(ecma/kjs_clientrect.cpp kjs_clientrect.lut.h)
 
 macro(create_js_binding _in_FILE)
    get_filename_component(_in_filename ${_in_FILE} NAME_WE)
