@@ -74,10 +74,9 @@ void SpiderMonkeyRuntimeTest::isolatesSeparateRuntimes()
     first.evaluateToVariant(QStringLiteral("var privateValue = 17;"), QString(), &error);
     QVERIFY2(error.isEmpty(), qPrintable(error));
 
-    second.evaluateToVariant(QStringLiteral("typeof privateValue"), QString(), &error);
-    QVERIFY2(error.isEmpty(), qPrintable(error));
-    QCOMPARE(second.evaluateToVariant(QStringLiteral("typeof privateValue")).toString(),
+    QCOMPARE(second.evaluateToVariant(QStringLiteral("typeof privateValue"), QString(), &error).toString(),
              QStringLiteral("undefined"));
+    QVERIFY2(error.isEmpty(), qPrintable(error));
 }
 
 QTEST_GUILESS_MAIN(SpiderMonkeyRuntimeTest)
