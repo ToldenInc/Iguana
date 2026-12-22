@@ -1732,6 +1732,15 @@ void RenderBlock::layoutFlexRow()
             x += item->width() + leftMargin + rightMargin;
         }
         rowHeight = qMax(rowHeight, item->height() + item->marginTop() + item->marginBottom());
+
+        // Flex items are positioned outside the normal block-flow pass, so
+        // explicitly include their visual extents in the container overflow.
+        const int effectiveX = item->effectiveXPos();
+        const int effectiveY = item->effectiveYPos();
+        m_overflowWidth = qMax(m_overflowWidth, effectiveX + item->effectiveWidth());
+        m_overflowLeft = qMin(m_overflowLeft, effectiveX);
+        m_overflowHeight = qMax(m_overflowHeight, effectiveY + item->effectiveHeight());
+        m_overflowTop = qMin(m_overflowTop, effectiveY);
     }
 
     m_height = contentTop + rowHeight + borderBottom() + paddingBottom();
