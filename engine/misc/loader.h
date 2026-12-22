@@ -446,6 +446,7 @@ private:
 
     void do_notify(const QRect &r);
     khtmlImLoad::Image *i;
+    KHTMLSettings::KAnimationAdvice m_showAnimations;
 
     QString m_suggestedFilename;
 #ifdef IMAGE_TITLES
