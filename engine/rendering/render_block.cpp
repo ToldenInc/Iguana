@@ -1688,17 +1688,24 @@ void RenderBlock::layoutFlexRow()
         autoMarginCount += (leftAuto ? 1 : 0) + (rightAuto ? 1 : 0);
     }
 
-    const int remainingSpace = qMax(0, availableWidth - totalOuterWidth + (totalOuterWidth - (availableWidth + deficit)));
+    int finalOuterWidth = 0;
+    for (int i = 0; i < items.size(); ++i) {
+        finalOuterWidth += targetWidths[i] + items[i]->marginLeft() + items[i]->marginRight();
+    }
+    const int remainingSpace = qMax(0, availableWidth - finalOuterWidth);
     if (autoMarginCount && remainingSpace > 0) {
+        int marginIndex = 0;
         int allocated = 0;
         for (int i = 0; i < items.size(); ++i) {
             if (items[i]->style()->marginLeft().isAuto()) {
-                const int next = (remainingSpace * (allocated + 1)) / autoMarginCount;
+                ++marginIndex;
+                const int next = (remainingSpace * marginIndex) / autoMarginCount;
                 autoMarginLeft[i] = next - allocated;
                 allocated = next;
             }
             if (items[i]->style()->marginRight().isAuto()) {
-                const int next = (remainingSpace * (allocated + 1)) / autoMarginCount;
+                ++marginIndex;
+                const int next = (remainingSpace * marginIndex) / autoMarginCount;
                 autoMarginRight[i] = next - allocated;
                 allocated = next;
             }
