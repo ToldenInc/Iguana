@@ -85,12 +85,19 @@ void Updater::destroyed(Image *frame)
 
 void Updater::pushUpdates()
 {
-    timePortion++;
-    if (timePortion >= 10) {
-        timePortion = 0;
+    // The one-shot timer may have skipped several empty slices. Advance
+    // directly to the earliest slice that contains pending updates.
+    int distance = 1;
+    while (distance <= 10 &&
+            frames[(timePortion + distance) % 10].isEmpty()) {
+        ++distance;
     }
+    if (distance > 10) {
+        return;
+    }
+    timePortion = (timePortion + distance) % 10;
 
-    //Notify all images for the given slice.
+    // Notify all images for the given slice.
     QVector<Image *>::const_iterator iter;
     for (iter = frames[timePortion].constBegin();
             iter != frames[timePortion].constEnd(); ++iter) {
