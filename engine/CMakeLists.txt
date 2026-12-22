@@ -478,6 +478,8 @@ set(khtml_LIB_SRCS
    khtml_printsettings.cpp
    khtml_iface.cpp
    khtmlimage.cpp
+   ecma/spidermonkey_runtime.cpp
+   ecma/spidermonkey_runtime.h
    kjserrordlg.cpp
    ${xpath_STAT_SRCS}
    ${khtmlfind_STAT_SRCS}
@@ -539,6 +541,7 @@ target_link_libraries(KF5KHtml
     ${GIF_LIBRARIES}
     ${PNG_LIBRARIES}
     Qt5::PrintSupport
+    PkgConfig::MOZJS
     KF5::WidgetsAddons
     KF5::WindowSystem
     KF5::IconThemes
