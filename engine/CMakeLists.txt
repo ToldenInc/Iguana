@@ -264,24 +264,7 @@ ecm_gperf_generate(html/kentities.gperf ${CMAKE_CURRENT_BINARY_DIR}/kentities-gp
 
 # khtml/ecma/Makefile.am: kjs_html
 
-set(EXCLUDE_SRCS_FILES
-${CMAKE_CURRENT_BINARY_DIR}/doctypes.h
-${CMAKE_CURRENT_BINARY_DIR}/kentities-gperf.h
-${CMAKE_CURRENT_BINARY_DIR}/JSTimeRanges.h
-${CMAKE_CURRENT_BINARY_DIR}/JSMediaError.h
-${CMAKE_CURRENT_BINARY_DIR}/JSHTMLMediaElement.h
-${CMAKE_CURRENT_BINARY_DIR}/JSHTMLAudioElement.h
-${CMAKE_CURRENT_BINARY_DIR}/JSHTMLVideoElement.h
-${CMAKE_CURRENT_BINARY_DIR}/JSTimeRanges.cpp
-${CMAKE_CURRENT_BINARY_DIR}/JSMediaError.cpp
-${CMAKE_CURRENT_BINARY_DIR}/JSHTMLMediaElement.cpp
-${CMAKE_CURRENT_BINARY_DIR}/JSHTMLAudioElement.cpp
-${CMAKE_CURRENT_BINARY_DIR}/JSHTMLVideoElement.cpp
-)
-
-set_property(SOURCE ${EXCLUDE_SRCS_FILES} PROPERTY SKIP_AUTOMOC TRUE) # don't run automoc on this file
-
-# JavaScript bindings are being rebuilt directly on SpiderMonkey.
+# SpiderMonkey replaces the legacy generated KJS binding layer.
 
 # khtml/rendering/Makefile.am: khtmlrender
 
@@ -561,83 +544,7 @@ set_target_properties(KF5KHtml PROPERTIES VERSION ${KHTML_VERSION}
                      )
 
 
-macro(create_js_binding _in_FILE)
-   get_filename_component(_in_filename ${_in_FILE} NAME_WE)
-   set(_out_h_FILE "${CMAKE_CURRENT_BINARY_DIR}/JS${_in_filename}.h")
-   set(_out_cpp_FILE "${CMAKE_CURRENT_BINARY_DIR}/JS${_in_filename}.cpp")
-   set(_scripts_dir "${CMAKE_CURRENT_SOURCE_DIR}/bindings/scripts")
-   add_custom_command(OUTPUT ${_out_h_FILE} ${_out_cpp_FILE}
-      COMMAND ${PERL_EXECUTABLE} -I${_scripts_dir}
-              ${_scripts_dir}/generate-bindings.pl
-              --include=html
-              --generator=JS
-              --outputdir=${CMAKE_CURRENT_BINARY_DIR}
-              --preprocessor=\"${QT_MOC_EXECUTABLE} -E\"
-              --defines=ENABLE_VIDEO
-              ${CMAKE_CURRENT_SOURCE_DIR}/${_in_FILE}
-      MAIN_DEPENDENCY ${CMAKE_CURRENT_SOURCE_DIR}/${_in_FILE}
-      DEPENDS ${_scripts_dir}/CodeGeneratorJS.pm
-      )
-   macro_add_file_dependencies(${CMAKE_CURRENT_SOURCE_DIR}/${_in_FILE} ${_out_h_FILE} ${_out_cpp_FILE})
-endmacro(create_js_binding)
-
-create_js_binding(html/TimeRanges.idl)
-create_js_binding(html/MediaError.idl)
-create_js_binding(html/HTMLMediaElement.idl)
-create_js_binding(html/HTMLAudioElement.idl)
-create_js_binding(html/HTMLVideoElement.idl)
-#create_js_binding(svg/SVGRectElement.idl)
-#create_js_binding(svg/SVGRect.idl)
-#create_js_binding(svg/SVGElement.idl)
-#create_js_binding(svg/SVGDocument.idl)
-#create_js_binding(svg/SVGAngle.idl)
-#create_js_binding(svg/SVGSVGElement.idl)
-#create_js_binding(svg/SVGLength.idl)
-#create_js_binding(svg/SVGNumber.idl)
-#create_js_binding(svg/SVGPoint.idl)
-#create_js_binding(svg/SVGMatrix.idl)
-#create_js_binding(svg/SVGTransform.idl)
-#create_js_binding(svg/SVGException.idl)
-#create_js_binding(svg/SVGPaint.idl)
-#create_js_binding(svg/SVGNumberList.idl)
-#create_js_binding(svg/SVGAnimatedLength.idl)
-#create_js_binding(svg/SVGRectElement.idl)
-#create_js_binding(svg/SVGTransformList.idl)
-#create_js_binding(svg/SVGAnimatedTransformList.idl)
-##create_js_binding(svg/SVGLocatable.idl)
-##create_js_binding(svg/SVGTransformable.idl)
-#create_js_binding(svg/SVGAnimatedString.idl)
-#create_js_binding(svg/SVGAnimatedBoolean.idl)
-#create_js_binding(svg/SVGStringList.idl)
-#create_js_binding(svg/SVGEllipseElement.idl)
-#create_js_binding(svg/SVGCircleElement.idl)
-#create_js_binding(svg/SVGLineElement.idl)
-#create_js_binding(svg/SVGScriptElement.idl)
-#create_js_binding(svg/SVGPathSeg.idl)
-#create_js_binding(svg/SVGPathElement.idl)
-#create_js_binding(svg/SVGAnimatedNumber.idl)
-#create_js_binding(svg/SVGPathSegArcAbs.idl)
-#create_js_binding(svg/SVGPathSegArcRel.idl)
-#create_js_binding(svg/SVGPathSegClosePath.idl)
-#create_js_binding(svg/SVGPathSegCurvetoCubicAbs.idl)
-#create_js_binding(svg/SVGPathSegCurvetoCubicRel.idl)
-#create_js_binding(svg/SVGPathSegCurvetoCubicSmoothAbs.idl)
-#create_js_binding(svg/SVGPathSegCurvetoCubicSmoothRel.idl)
-#create_js_binding(svg/SVGPathSegCurvetoQuadraticAbs.idl)
-#create_js_binding(svg/SVGPathSegCurvetoQuadraticRel.idl)
-#create_js_binding(svg/SVGPathSegCurvetoQuadraticSmoothAbs.idl)
-#create_js_binding(svg/SVGPathSegCurvetoQuadraticSmoothRel.idl)
-#create_js_binding(svg/SVGPathSegLinetoAbs.idl)
-#create_js_binding(svg/SVGPathSegLinetoHorizontalAbs.idl)
-#create_js_binding(svg/SVGPathSegLinetoHorizontalRel.idl)
-#create_js_binding(svg/SVGPathSegLinetoRel.idl)
-#create_js_binding(svg/SVGPathSegLinetoVerticalAbs.idl)
-#create_js_binding(svg/SVGPathSegLinetoVerticalRel.idl)
-#create_js_binding(svg/SVGPathSegList.idl)
-#create_js_binding(svg/SVGPathSegMovetoAbs.idl)
-#create_js_binding(svg/SVGPathSegMovetoRel.idl)
-
-
+# Web IDL files are retained as interface specifications for the SpiderMonkey port.
 
 ########### khtmlpart ###############
 
