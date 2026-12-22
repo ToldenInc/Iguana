@@ -1647,16 +1647,23 @@ void RenderBlock::layoutFlexRow()
             break;
         }
 
+        // Allocate integer pixels cumulatively so rounding cannot make
+        // the sum of reductions exceed the actual deficit. Items that hit
+        // their minimum are frozen; any remaining deficit is redistributed
+        // in the next pass among the items that can still shrink.
         int distributed = 0;
+        int cumulativeWeight = 0;
+        int previousShare = 0;
         for (int i = 0; i < items.size(); ++i) {
             const int minimum = qMax(0, (int)items[i]->minWidth());
             if (targetWidths[i] <= minimum) {
                 continue;
             }
-            int reduction = (deficit * baseWidths[i]) / shrinkWeight;
-            if (!reduction) {
-                reduction = 1;
-            }
+
+            cumulativeWeight += baseWidths[i];
+            const int cumulativeShare = (int)(((long long)deficit * cumulativeWeight) / shrinkWeight);
+            int reduction = cumulativeShare - previousShare;
+            previousShare = cumulativeShare;
             reduction = qMin(reduction, targetWidths[i] - minimum);
             targetWidths[i] -= reduction;
             distributed += reduction;
