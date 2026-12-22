@@ -26,6 +26,7 @@
 #include "animprovider.h"
 
 #include <QTimer>
+#include <climits>
 #include <QVector>
 
 namespace khtmlImLoad
@@ -34,6 +35,7 @@ namespace khtmlImLoad
 AnimTimer::AnimTimer()
 {
     animTicks = new QTimer(this);
+    animTicks->setSingleShot(true);
     connect(animTicks, SIGNAL(timeout()),
             this,      SLOT(tick()));
 }
@@ -47,8 +49,11 @@ void AnimTimer::nextFrameIn(AnimProvider *provider, int ms)
     pending[provider] = ms;
 
     if (!animTicks->isActive()) {
-        animTicks->start(10); //### lower resolution, perhaps?
         lastTime = QTime::currentTime();
+        animTicks->start(qMax(1, ms));
+    } else if (ms < animTicks->remainingTime()) {
+        // Wake for an earlier frame without polling every 10 ms.
+        animTicks->start(qMax(1, ms));
     }
 }
 
@@ -81,7 +86,17 @@ void AnimTimer::tick()
 
     if (pending.isEmpty()) {
         animTicks->stop();
+        return;
     }
+
+    // Sleep until the next frame is due. A periodic 10 ms timer wakes the
+    // event loop even when no animation needs attention, wasting CPU power.
+    int nextDelay = INT_MAX;
+    for (QMap<AnimProvider *, int>::const_iterator iter = pending.constBegin();
+            iter != pending.constEnd(); ++iter) {
+        nextDelay = qMin(nextDelay, iter.value());
+    }
+    animTicks->start(qMax(1, nextDelay));
 }
 
 void AnimTimer::destroyed(AnimProvider *provider)
