@@ -6,6 +6,7 @@
 #define IGUANA_SPIDERMONKEY_RUNTIME_H
 
 #include <QString>
+#include <QVariant>
 #include <memory>
 
 #include <js/RootingAPI.h>
@@ -27,6 +28,9 @@ public:
 
     bool isValid() const { return m_context && m_global; }
     bool evaluate(const QString &source, const QString &filename = QString());
+    QVariant evaluateToVariant(const QString &source,
+                               const QString &filename = QString(),
+                               QString *error = nullptr);
 
 private:
     JSContext *m_context;
