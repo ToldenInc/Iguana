@@ -102,6 +102,12 @@ void AnimTimer::tick()
 void AnimTimer::destroyed(AnimProvider *provider)
 {
     pending.remove(provider);
+
+    // Do not keep the shared timer alive when its last animation is stopped
+    // or destroyed. This avoids a needless event-loop wakeup.
+    if (pending.isEmpty()) {
+        animTicks->stop();
+    }
 }
 
 }
