@@ -119,6 +119,7 @@ public:
     }
 
     void setWidth(int width) override;
+    void setFlexWidth(int width) { m_flexWidth = width; }
     void setHeight(int height) override;
 
     void position(InlineBox *box, int from, int len, bool reverse) override;
@@ -241,6 +242,7 @@ protected:
     int m_y;
 
     short m_width;
+    int m_flexWidth;
     short m_x;
 
     short m_marginTop;
