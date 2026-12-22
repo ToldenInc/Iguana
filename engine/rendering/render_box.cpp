@@ -1291,7 +1291,7 @@ int RenderBox::calcWidthUsing(WidthType widthType, int cw, LengthType &lengthTyp
     int width = m_width;
     Length w;
     if (widthType == Width) {
-        w = style()->width();
+        w = m_flexWidth >= 0 ? Length(m_flexWidth, Fixed) : style()->width();
     } else if (widthType == MinWidth) {
         w = style()->minWidth();
     } else {
