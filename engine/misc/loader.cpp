@@ -446,6 +446,7 @@ CachedImage::CachedImage(DocLoader *dl, const DOMString &url, KIO::CacheControl 
     : QObject(), CachedObject(url, Image, _cachePolicy, 0)
 {
     i = new khtmlImLoad::Image(this);
+    m_showAnimations = dl->showAnimations();
     //p = 0;
     //pixPart = 0;
     bg = nullptr;
@@ -453,7 +454,7 @@ CachedImage::CachedImage(DocLoader *dl, const DOMString &url, KIO::CacheControl 
     bgColor = qRgba(0, 0, 0, 0);
     m_status = Unknown;
     setAccept(buildAcceptHeader());
-    i->setShowAnimations(dl->showAnimations());
+    i->setShowAnimations(m_showAnimations);
     m_loading = true;
 
     if (KHTMLGlobal::defaultHTMLSettings()->isAdFiltered(url.string())) {
@@ -470,7 +471,11 @@ CachedImage::~CachedImage()
 
 void CachedImage::ref(CachedObjectClient *c)
 {
+    const bool wasUnreferenced = m_clients.isEmpty();
     CachedObject::ref(c);
+    if (wasUnreferenced) {
+        setShowAnimations(m_showAnimations);
+    }
 
 #ifdef LOADER_DEBUG
     qCDebug(KHTML_LOG) << "image" << this << "ref'd by client" << c;
@@ -490,8 +495,12 @@ void CachedImage::ref(CachedObjectClient *c)
 void CachedImage::deref(CachedObjectClient *c)
 {
     CachedObject::deref(c);
-    /*    if(m && m_clients.isEmpty() && m->running())
-            m->pause();*/
+    if (m_clients.isEmpty()) {
+        // Cached images can outlive their document clients. Keep their frames
+        // available, but stop animation timers until the image is referenced
+        // again by visible document content.
+        setShowAnimations(KHTMLSettings::KAnimationDisabled);
+    }
 }
 
 #define BGMINWIDTH      32
@@ -761,14 +770,18 @@ void CachedImage::do_notify(const QRect &r)
 
 void CachedImage::setShowAnimations(KHTMLSettings::KAnimationAdvice showAnimations)
 {
+    m_showAnimations = showAnimations;
     if (i) {
-        i->setShowAnimations(showAnimations);
+        i->setShowAnimations(m_clients.isEmpty()
+                             ? KHTMLSettings::KAnimationDisabled : m_showAnimations);
     }
 }
 
 void CachedImage::clear()
 {
     delete i;   i = new khtmlImLoad::Image(this);
+    i->setShowAnimations(m_clients.isEmpty()
+                         ? KHTMLSettings::KAnimationDisabled : m_showAnimations);
     delete scaled;  scaled = nullptr;
     bgColor = qRgba(0, 0, 0, 0xff);
     delete bg;  bg = nullptr;
