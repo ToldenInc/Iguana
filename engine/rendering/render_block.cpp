@@ -1674,6 +1674,37 @@ void RenderBlock::layoutFlexRow()
         deficit -= distributed;
     }
 
+    // Flex auto margins absorb positive free space before alignment. The
+    // computed margin values are zero for auto margins, so retain the CSS
+    // auto flags and distribute the remaining space across those sides.
+    QList<int> autoMarginLeft;
+    QList<int> autoMarginRight;
+    int autoMarginCount = 0;
+    for (int i = 0; i < items.size(); ++i) {
+        const bool leftAuto = items[i]->style()->marginLeft().isAuto();
+        const bool rightAuto = items[i]->style()->marginRight().isAuto();
+        autoMarginLeft.append(0);
+        autoMarginRight.append(0);
+        autoMarginCount += (leftAuto ? 1 : 0) + (rightAuto ? 1 : 0);
+    }
+
+    const int remainingSpace = qMax(0, availableWidth - totalOuterWidth + (totalOuterWidth - (availableWidth + deficit)));
+    if (autoMarginCount && remainingSpace > 0) {
+        int allocated = 0;
+        for (int i = 0; i < items.size(); ++i) {
+            if (items[i]->style()->marginLeft().isAuto()) {
+                const int next = (remainingSpace * (allocated + 1)) / autoMarginCount;
+                autoMarginLeft[i] = next - allocated;
+                allocated = next;
+            }
+            if (items[i]->style()->marginRight().isAuto()) {
+                const int next = (remainingSpace * (allocated + 1)) / autoMarginCount;
+                autoMarginRight[i] = next - allocated;
+                allocated = next;
+            }
+        }
+    }
+
     const bool rightToLeft = style()->direction() == RTL;
     int x = rightToLeft ? contentLeft + availableWidth : contentLeft;
     int rowHeight = 0;
@@ -1683,13 +1714,15 @@ void RenderBlock::layoutFlexRow()
         item->setChildNeedsLayout(true);
         item->layoutIfNeeded();
 
+        const int leftMargin = item->marginLeft() + autoMarginLeft[i];
+        const int rightMargin = item->marginRight() + autoMarginRight[i];
         if (rightToLeft) {
-            x -= item->marginRight() + item->width();
+            x -= rightMargin + item->width();
             item->setPos(x, contentTop + item->marginTop());
-            x -= item->marginLeft();
+            x -= leftMargin;
         } else {
-            item->setPos(x + item->marginLeft(), contentTop + item->marginTop());
-            x += item->width() + item->marginLeft() + item->marginRight();
+            item->setPos(x + leftMargin, contentTop + item->marginTop());
+            x += item->width() + leftMargin + rightMargin;
         }
         rowHeight = qMax(rowHeight, item->height() + item->marginTop() + item->marginBottom());
     }
