@@ -511,6 +511,18 @@ add_subdirectory( kmultipart )
 
 add_definitions(-DENABLE_VIDEO)
 
+# SpiderMonkey is introduced behind an opt-in switch while the legacy
+# KJS-backed DOM bindings are migrated to the new JSAPI.
+option(IGUANA_ENABLE_SPIDERMONKEY "Build the SpiderMonkey JavaScript runtime" OFF)
+if(IGUANA_ENABLE_SPIDERMONKEY)
+  find_package(PkgConfig REQUIRED)
+  pkg_search_module(MOZJS REQUIRED IMPORTED_TARGET mozjs-140 mozjs-128 mozjs-115)
+  list(APPEND kjs_html_STAT_SRCS
+    ecma/spidermonkey_runtime.cpp
+    ecma/spidermonkey_runtime.h
+  )
+endif()
+
 ########### libkhtml ###############
 
 set(khtml_LIB_SRCS
