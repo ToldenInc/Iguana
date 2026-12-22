@@ -60,6 +60,7 @@ RenderBox::RenderBox(DOM::NodeImpl *node)
 {
     m_minWidth = -1;
     m_maxWidth = -1;
+    m_flexWidth = -1;
     m_width = m_height = 0;
     m_x = 0;
     m_y = 0;
@@ -1208,7 +1209,7 @@ void RenderBox::calcWidth()
         if (treatAsReplaced) {
             w = Length(calcReplacedWidth(), Fixed);
         } else {
-            w = style()->width();
+            w = m_flexWidth >= 0 ? Length(m_flexWidth, Fixed) : style()->width();
         }
 
         Length ml = style()->marginLeft();
