@@ -218,7 +218,8 @@ public:
         }
 
         // Request next frame to be drawn...
-        if (shouldSwitchFrame || firstTime) {
+        if (animationAdvice != KHTMLSettings::KAnimationDisabled &&
+                (shouldSwitchFrame || firstTime)) {
             shouldSwitchFrame = false;
             firstTime         = false;
 
