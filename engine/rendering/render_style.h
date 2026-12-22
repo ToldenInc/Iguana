@@ -1017,7 +1017,7 @@ enum EDisplay {
     COMPACT, INLINE_BLOCK, TABLE, INLINE_TABLE,
     TABLE_ROW_GROUP, TABLE_HEADER_GROUP, TABLE_FOOTER_GROUP, TABLE_ROW,
     TABLE_COLUMN_GROUP, TABLE_COLUMN, TABLE_CELL,
-    TABLE_CAPTION, FLEX, INLINE_FLEX, NONE
+    TABLE_CAPTION, FLEX, INLINE_FLEX, NONE, GRID, INLINE_GRID
 };
 
 class RenderStyle : public Shared<RenderStyle>
@@ -2350,16 +2350,16 @@ public:
 
     bool isDisplayReplacedType()
     {
-        return display() == INLINE_BLOCK || display() == INLINE_FLEX ||/* display() == INLINE_BOX ||*/ display() == INLINE_TABLE;
+        return display() == INLINE_BLOCK || display() == INLINE_FLEX ||/* display() == INLINE_BOX ||*/ display() == INLINE_TABLE || display() == INLINE_GRID;
     }
     bool isDisplayInlineType()
     {
-        return display() == INLINE || display() == INLINE_FLEX || isDisplayReplacedType();
+        return display() == INLINE || display() == INLINE_FLEX || display() == INLINE_GRID || isDisplayReplacedType();
     }
     bool isOriginalDisplayInlineType()
     {
         return originalDisplay() == INLINE || originalDisplay() == INLINE_BLOCK || originalDisplay() == INLINE_FLEX ||
-               /*originalDisplay() == INLINE_BOX ||*/ originalDisplay() == INLINE_TABLE;
+               /*originalDisplay() == INLINE_BOX ||*/ originalDisplay() == INLINE_TABLE || originalDisplay() == INLINE_GRID;
     }
 
     bool inheritedNoninherited() const
