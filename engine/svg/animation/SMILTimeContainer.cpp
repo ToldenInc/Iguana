@@ -38,7 +38,8 @@ using namespace std;
 namespace WebCore
 {
 
-static const double animationFrameDelay = 0.025;
+// Cap SVG animation updates at 30 Hz to reduce timer wakeups and rendering work.
+static const double animationFrameDelay = 1.0 / 30.0;
 
 SMILTimeContainer::SMILTimeContainer(SVGSVGElement *owner)
     : m_beginTime(0)
