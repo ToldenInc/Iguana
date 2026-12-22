@@ -490,8 +490,7 @@ set(khtml_LIB_SRCS
    ${khtmlcss_STAT_SRCS}
    ${khtmlmisc_STAT_SRCS}
    ${khtmlediting_STAT_SRCS}
-   ${kjs_html_STAT_SRCS}
-   ${khtmldom_STAT_SRCS}
+${khtmldom_STAT_SRCS}
    ${khtmlimload_STAT_SRCS}
    ${decoders_STAT_SRCS}
    ${khtmlgraphics_STAT_SRCS} # for WebCore compatibility
