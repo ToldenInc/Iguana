@@ -54,6 +54,10 @@ AnimProvider::~AnimProvider()
 
 void AnimProvider::setShowAnimations(KHTMLSettings::KAnimationAdvice newAdvice)
 {
+    if (animationAdvice == newAdvice) {
+        return;
+    }
+
     animationAdvice = newAdvice;
     if (newAdvice == KHTMLSettings::KAnimationDisabled) {
         // Cancel any queued frame notification immediately instead of waking
